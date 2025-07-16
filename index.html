@@ -19,6 +19,109 @@
             font-family: 'Segoe UI', sans-serif;
             background-color: #f4f6f9;
         }
+        /* Navegación */
+        
+        .top-nav {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+        }
+        
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #007bff !important;
+        }
+        
+        .navbar-nav .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #007bff !important;
+        }
+        
+        .btn-contacto {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3);
+        }
+        
+        .btn-contacto:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+            color: white;
+        }
+        
+        .social-icons-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .social-icons-nav a {
+            font-size: 18px;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons-nav a:hover {
+            color: #007bff;
+        }
+        /* Modal de contacto */
+        
+        .modal-header {
+            background-color: #007bff;
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-item i {
+            font-size: 24px;
+            color: #007bff;
+            margin-right: 15px;
+            width: 40px;
+            text-align: center;
+        }
+        
+        .contact-item a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .contact-item a:hover {
+            color: #007bff;
+        }
         
         .topbar-icons {
             text-align: left;
@@ -135,17 +238,92 @@
             color: #555;
             margin-top: 40px;
         }
+        /* Botón de contacto completo */
+        
+        .btn-contacto-completo {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(40, 167, 69, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .btn-contacto-completo:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+        /* Responsive */
+        
+        @media (max-width: 768px) {
+            .navbar-nav {
+                text-align: center;
+            }
+            .btn-contacto {
+                margin-top: 10px;
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
 <body>
-    <!-- Íconos en la parte superior -->
-    <div class="topbar-icons">
-        <a href="https://www.instagram.com/" target="_blank"><i class="bi bi-instagram"></i></a>
-        <a href="https://www.facebook.com/" target="_blank"><i class="bi bi-facebook"></i></a>
-        <a href="https://twitter.com/" target="_blank"><i class="bi bi-twitter"></i></a>
-        <i class="bi bi-person-circle"></i>
-    </div>
+    <!-- Navegación Principal -->
+    <nav class="navbar navbar-expand-lg top-nav">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-volume-off-fill"></i> RUIDO CERO</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#nosotros">Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#servicios">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#proyectos">Proyectos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#recursos">Recursos</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center">
+                    <div class="social-icons-nav me-3">
+                        <a href="https://www.instagram.com/" target="_blank" title="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/" target="_blank" title="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com/" target="_blank" title="Twitter">
+                            <i class="bi bi-twitter"></i>
+                        </a>
+                    </div>
+
+                    <button class="btn btn-contacto" data-bs-toggle="modal" data-bs-target="#contactModal">
+                        <i class="bi bi-telephone-fill me-2"></i>Contáctanos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
 
     <!-- Hero / Encabezado -->
     <div class="hero">
@@ -166,6 +344,9 @@
                 <h5>Contacto</h5>
                 <div class="contact-info">
                     <p><strong>📞</strong> <a href="https://wa.me/573155181064" target="_blank">315 518 1064</a></p>
+                    <a href="contacto.html" class="btn-contacto-completo">
+                        <i class="bi bi-info-circle me-2"></i>Ver Información Completa
+                    </a>
                 </div>
 
                 <h5 class="mt-4">Oficinas</h5>
@@ -201,12 +382,113 @@
         </div>
     </div>
 
+    <!-- Modal de Contacto -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="contactModalLabel">
+                        <i class="bi bi-telephone-fill me-2"></i>Contáctanos
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="contact-item">
+                        <i class="bi bi-whatsapp"></i>
+                        <div>
+                            <strong>WhatsApp</strong><br>
+                            <a href="https://wa.me/573155181064" target="_blank">315 518 1064</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-telephone"></i>
+                        <div>
+                            <strong>Teléfono</strong><br>
+                            <a href="tel:+573155181064">315 518 1064</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-envelope"></i>
+                        <div>
+                            <strong>Email</strong><br>
+                            <a href="mailto:contacto@ruidocero.com">contacto@ruidocero.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <div>
+                            <strong>Oficinas</strong><br>
+                            <small>
+                                📍 Oficina 1: Calle 91A #65-25<br>
+                                📍 Oficina 2: Cra 75 #80C-12, Medellín<br>
+                                📍 Oficina 3: Calle 99C #74-27, Pedregal
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <a href="contacto.html" class="btn btn-success">
+                            <i class="bi bi-info-circle me-2"></i>Ver Información Completa
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="text-center w-100">
+                        <p class="mb-0"><strong>Horario de atención:</strong> Lunes a Viernes, 8:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer>
         © 2025 RUIDO CERO - Todos los derechos reservados
     </footer>
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Función para hacer que los enlaces de contacto funcionen
+        document.addEventListener('DOMContentLoaded', function() {
+            // Agregar funcionalidad a los enlaces de WhatsApp
+            const whatsappLinks = document.querySelectorAll('a[href^="https://wa.me/"]');
+            whatsappLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // El enlace ya funciona correctamente, solo agregamos un pequeño efecto
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 100);
+                });
+            });
+
+            // Agregar funcionalidad a los enlaces de teléfono
+            const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+            phoneLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 100);
+                });
+            });
+
+            // Agregar funcionalidad a los enlaces de email
+            const emailLinks = document.querySelectorAll('a[href^="mailto:"]');
+            emailLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 100);
+                });
+            });
+        });
+    </script>
 </body>
 
 </html>
