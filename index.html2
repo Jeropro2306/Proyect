@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUIDO CERO - Admin Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 900px;
+            min-height: 600px;
+            display: flex;
+        }
+        
+        .login-left {
+            flex: 1;
+            background: linear-gradient(45deg, #007bff, #28a745);
+            color: white;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .login-left::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .logo-section {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .logo-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .features {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            transform: translateX(10px);
+        }
+        
+        .feature-item i {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: #ffd700;
+        }
+        
+        .login-right {
+            flex: 1;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .login-header h2 {
+            color: #333;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .login-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #007bff;
+            z-index: 1;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+            background: white;
+        }
+        
+        .form-control::placeholder {
+            color: #adb5bd;
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-check {
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-check-input {
+            margin-right: 8px;
+        }
+        
+        .form-check-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .forgot-password {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        
+        .forgot-password:hover {
+            color: #0056b3;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #007bff, #28a745);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 123, 255, 0.3);
+        }
+        
+        .login-btn:active {
+            transform: translateY(0);
+        }
+        
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .social-login {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .social-login p {
+            color: #666;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .social-login p::before,
+        .social-login p::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background: #ddd;
+        }
+        
+        .social-login p::before { left: 0; }
+        .social-login p::after { right: 0; }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+        
+        .social-icon.facebook { background: #3b5998; }
+        .social-icon.instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .social-icon.twitter { background: #1da1f2; }
+        
+        .social-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+            display: none;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+            display: none;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #007bff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Estilos para la página principal */
+        .main-page {
+            display: none;
+        }
+
+        .main-page.active {
+            display: block;
+        }
+
+        .top-nav {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #007bff !important;
+        }
+
+        .hero {
+            background-color: #007bff;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .welcome-message {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-logout {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background-color: #c82333;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                margin: 20px;
+                max-width: 100%;
+            }
+            .login-left, .login-right {
+                padding: 40px 20px;
+            }
+            .logo-section h1 {
+                font-size: 2rem;
+            }
+            .login-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Página de Login -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="login-left">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <i class="bi bi-volume-off"></i>
+                    </div>
+                    <h1>RUIDO CERO</h1>
+                    <p>Sistema de Gestión de Ruido Educativo</p>
+                </div>
+
+                <div class="features">
+                    <div class="feature-item">
+                        <i class="bi bi-graph-up"></i>
+                        <div>
+                            <h4>Monitoreo en Tiempo Real</h4>
+                            <p>Control completo del ambiente sonoro</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="bi bi-shield-check"></i>
+                        <div>
+                            <h4>Seguridad Avanzada</h4>
+                            <p>Protección total de datos</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="bi bi-bell"></i>
+                        <div>
+                            <h4>Alertas Inteligentes</h4>
+                            <p>Notificaciones automáticas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-right">
+                <div class="login-header">
+                    <h2>Iniciar Sesión</h2>
+                    <p>Accede al panel de administración</p>
+                </div>
+
+                <div class="error-message" id="errorMessage"></div>
+                <div class="success-message" id="successMessage"></div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Usuario</label>
+                        <div class="input-group">
+                            <i class="bi bi-person"></i>
+                            <input type="text" class="form-control" id="username" placeholder="Ingrese su usuario" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Contraseña</label>
+                        <div class="input-group">
+                            <i class="bi bi-lock"></i>
+                            <input type="password" class="form-control" id="password" placeholder="Ingrese su contraseña" required>
+                        </div>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="remember">
+                            <label class="form-check-label" for="remember">Recordarme</label>
+                        </div>
+                        <a href="#" class="forgot-password">¿Olvidó su contraseña?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn" id="loginBtn">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Iniciar Sesión
+                    </button>
+                </form>
+
+                <div class="loading" id="loading">
+                    Verificando credenciales...
+                </div>
+
+                <div class="social-login">
+                    <p>Síguenos en redes sociales</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/profile.php?id=61578280834592" target="_blank" class="social-icon facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/ruido_cero0/" target="_blank" class="social-icon instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://x.com/PauloMartn38389" target="_blank" class="social-icon twitter">
+                            <i class="bi bi-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Principal (oculta inicialmente) -->
+    <div class="main-page" id="mainPage">
+        <!-- Navegación Principal -->
+        <nav class="navbar navbar-expand-lg top-nav">
+            <div class="container">
+                <a class="navbar-brand" href="#"><i class="bi bi-volume-off-fill"></i> RUIDO CERO</a>
+                <div class="ms-auto d-flex align-items-center">
+                    <span class="me-3">Usuario: <strong id="currentUserDisplay"></strong></span>
+                    <button class="btn btn-logout" id="btnLogout">
+                        <i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mensaje de Bienvenida -->
+        <div class="container mt-3">
+            <div class="welcome-message">
+                <h4><i class="bi bi-person-check-fill me-2"></i>¡Bienvenido al Panel de Administración!</h4>
+                <p class="mb-0">Sesión iniciada correctamente</p>
+            </div>
+        </div>
+
+        <!-- Hero / Encabezado -->
+        <div class="hero">
+            <div class="container">
+                <h1>RUIDO CERO</h1>
+                <p>Sistema de Gestión de Ruido Educativo - Panel de Control</p>
+                <div class="mt-4">
+                    <div class="row text-center">
+                        <div class="col-md-4">
+                            <div class="bg-white text-primary p-3 rounded">
+                                <i class="bi bi-graph-up fs-1"></i>
+                                <h5 class="mt-2">Monitoreo Activo</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="bg-white text-success p-3 rounded">
+                                <i class="bi bi-shield-check fs-1"></i>
+                                <h5 class="mt-2">Sistema Seguro</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="bg-white text-warning p-3 rounded">
+                                <i class="bi bi-bell fs-1"></i>
+                                <h5 class="mt-2">Alertas Activas</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mt-4">
+            <div class="row">
+                <div class="col-12">
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <h3>Panel de Control Principal</h3>
+                        <p>Desde aquí puedes gestionar todos los aspectos del sistema RUIDO CERO.</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-3">
+                                <div class="border p-3 rounded">
+                                    <h5><i class="bi bi-gear me-2"></i>Configuración del Sistema</h5>
+                                    <p>Ajusta los parámetros de medición y alertas.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="border p-3 rounded">
+                                    <h5><i class="bi bi-bar-chart me-2"></i>Reportes y Estadísticas</h5>
+                                    <p>Visualiza los datos recopilados y genera reportes.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Variables globales
+        const validCredentials = {
+            'admin': 'admin123'
+        };
+
+        // Elementos del DOM
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const loading = document.getElementById('loading');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const loginPage = document.getElementById('loginPage');
+        const mainPage = document.getElementById('mainPage');
+
+        // Verificar si hay una sesión activa al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            checkExistingSession();
+            
+            // Event listener para el formulario de login
+            loginForm.addEventListener('submit', handleLogin);
+            
+            // Event listener para el botón de logout
+            const btnLogout = document.getElementById('btnLogout');
+            if (btnLogout) {
+                btnLogout.addEventListener('click', handleLogout);
+            }
+        });
+
+        function checkExistingSession() {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            const currentUser = sessionStorage.getItem('currentUser');
+            
+            if (isLoggedIn === 'true' && currentUser) {
+                showMainPage(currentUser);
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+
+            // Ocultar mensajes anteriores
+            hideMessages();
+
+            // Mostrar loading
+            showLoading();
+
+            // Simular verificación de credenciales (1.5 segundos de delay)
+            setTimeout(() => {
+                if (validCredentials[username] && validCredentials[username] === password) {
+                    // Login exitoso
+                    showSuccessMessage('¡Inicio de sesión exitoso! Redirigiendo...');
+                    
+                    // Guardar sesión
+                    sessionStorage.setItem('isLoggedIn', 'true');
+                    sessionStorage.setItem('currentUser', username);
+                    
+                    if (remember) {
+                        localStorage.setItem('rememberUser', username);
+                    } else {
+                        localStorage.removeItem('rememberUser');
+                    }
+                    
+                    // Redirigir a la página principal después de 1.5 segundos
+                    setTimeout(() => {
+                        showMainPage(username);
+                    }, 1500);
+                    
+                } else {
+                    // Login fallido
+                    showErrorMessage('Usuario o contraseña incorrectos. Intente nuevamente.');
+                    resetLoginButton();
+                }
+                
+                // Ocultar loading
+                hideLoading();
+            }, 1500);
+        }
+
+        function handleLogout() {
+            // Limpiar sesión
+            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('currentUser');
+            
+            // Mostrar página de login
+            showLoginPage();
+            
+            // Limpiar formulario
+            document.getElementById('loginForm').reset();
+        }
+
+        function showMainPage(username) {
+            // Actualizar nombre de usuario en la página principal
+            const currentUserDisplay = document.getElementById('currentUserDisplay');
+            if (currentUserDisplay) {
+                currentUserDisplay.textContent = username;
+            }
+            
+            // Mostrar página principal y ocultar login
+            loginPage.style.display = 'none';
+            mainPage.style.display = 'block';
+            
+            // Cambiar el fondo del body para la página principal
+            document.body.style.background = '#f4f6f9';
+        }
+
+        function showLoginPage() {
+            // Mostrar página de login y ocultar principal
+            loginPage.style.display = 'flex';
+            mainPage.style.display = 'none';
+            
+            // Restaurar el fondo del body para el login
+            document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            
+            // Ocultar mensajes
+            hideMessages();
+        }
+
+        function showLoading() {
+            loading.style.display = 'block';
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Verificando...';
+        }
+
+        function hideLoading() {
+            loading.style.display = 'none';
+        }
+
+        function resetLoginButton() {
+            loginBtn.disabled = false;
+            loginBtn.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión';
+        }
+
+        function showErrorMessage(message) {
+            errorMessage.innerHTML = '<i class="bi bi-exclamation-triangle"></i> ' + message;
+            errorMessage.style.display = 'block';
+            successMessage.style.display = 'none';
+        }
+
+        function showSuccessMessage(message) {
+            successMessage.innerHTML = '<i class="bi bi-check-circle"></i> ' + message;
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+        }
+
+        function hideMessages() {
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+        }
+
+        // Cargar usuario recordado si existe
+        window.addEventListener('load', function() {
+            const rememberUser = localStorage.getItem('rememberUser');
+            if (rememberUser) {
+                document.getElementById('username').value = rememberUser;
+                document.getElementById('remember').checked = true;
+            }
+        });
+    </script>
+
+</body>
+</html>
