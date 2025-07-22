@@ -506,6 +506,9 @@
                     <a href="https://x.com/PauloMartn38389" target="_blank" class="social-icon twitter">
                         <i class="bi bi-twitter"></i>
                     </a>
+                    <a href="https://wa.me/573155181064" target="_blank" class="social-icon whatsapp" title="Chatea con nosotros">
+                        <i class="bi bi-whatsapp"></i>
+                    </a>
                 </div>
             </div>
         </div>
@@ -613,6 +616,72 @@
             });
         });
     </script>
+    <!-- 🟣 Todo el <head> y estilos están igual que antes (omitido aquí para brevedad) -->
+
+    <!-- Solo reemplaza la parte final del archivo, justo ANTES del cierre </body> -->
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const loginBtn = document.getElementById("loginBtn");
+        const errorMessage = document.getElementById("errorMessage");
+        const successMessage = document.getElementById("successMessage");
+        const loading = document.getElementById("loading");
+
+        loginForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            errorMessage.style.display = "none";
+            successMessage.style.display = "none";
+
+            if (username === "admin" && password === "admin") {
+                loading.style.display = "block";
+                setTimeout(() => {
+                    loading.style.display = "none";
+                    successMessage.style.display = "block";
+                    successMessage.textContent = "Inicio de sesión exitoso. Redirigiendo...";
+                    setTimeout(() => {
+                        window.location.href = "contacto.html"; // Redirigir
+                    }, 1500);
+                }, 1000);
+            } else {
+                errorMessage.style.display = "block";
+                errorMessage.textContent = "Usuario o contraseña incorrectos.";
+            }
+        });
+    </script>
+
+    <!-- Mostrar/ocultar contraseña -->
+    <script>
+        // Crear el botón de mostrar/ocultar
+        const passInput = document.getElementById("password");
+        const passGroup = passInput.parentElement;
+
+        const toggleIcon = document.createElement("i");
+        toggleIcon.className = "bi bi-eye-slash";
+        toggleIcon.style.position = "absolute";
+        toggleIcon.style.right = "15px";
+        toggleIcon.style.top = "50%";
+        toggleIcon.style.transform = "translateY(-50%)";
+        toggleIcon.style.cursor = "pointer";
+        toggleIcon.style.zIndex = "2";
+
+        toggleIcon.addEventListener("click", function() {
+            if (passInput.type === "password") {
+                passInput.type = "text";
+                toggleIcon.classList.remove("bi-eye-slash");
+                toggleIcon.classList.add("bi-eye");
+            } else {
+                passInput.type = "password";
+                toggleIcon.classList.remove("bi-eye");
+                toggleIcon.classList.add("bi-eye-slash");
+            }
+        });
+
+        passGroup.appendChild(toggleIcon);
+    </script>
+
 </body>
 
 </html>
