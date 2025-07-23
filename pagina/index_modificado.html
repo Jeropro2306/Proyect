@@ -357,6 +357,67 @@
                 transform: rotate(360deg);
             }
         }
+        /* Estilos para la página principal */
+        
+        .main-page {
+            display: none;
+        }
+        
+        .main-page.active {
+            display: block;
+        }
+        
+        .top-nav {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+        }
+        
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #007bff !important;
+        }
+        
+        .hero {
+            background-color: #007bff;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .welcome-message {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+        }
+        
+        .btn-logout {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-logout:hover {
+            background-color: #c82333;
+            color: white;
+        }
         
         @media (max-width: 768px) {
             .login-container {
@@ -364,9 +425,7 @@
                 margin: 20px;
                 max-width: 100%;
             }
-            .login-left {
-                padding: 40px 20px;
-            }
+            .login-left,
             .login-right {
                 padding: 40px 20px;
             }
@@ -381,218 +440,351 @@
 </head>
 
 <body>
-    <div class="login-container">
-        <div class="login-left">
-            <div class="logo-section">
-                <div class="logo-icon">
-                    <i class="bi bi-volume-off"></i>
+    <!-- Página de Login -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="login-left">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <i class="bi bi-volume-off"></i>
+                    </div>
+                    <h1>RUIDO CERO</h1>
+                    <p>Sistema de Gestión de Ruido Educativo</p>
                 </div>
-                <h1>RUIDO CERO</h1>
-                <p>Sistema de Gestión de Ruido Educativo</p>
+
+                <div class="features">
+                    <div class="feature-item">
+                        <i class="bi bi-graph-up"></i>
+                        <div>
+                            <h4>Monitoreo en Tiempo Real</h4>
+                            <p>Control completo del ambiente sonoro</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="bi bi-shield-check"></i>
+                        <div>
+                            <h4>Seguridad Avanzada</h4>
+                            <p>Protección total de datos</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="bi bi-bell"></i>
+                        <div>
+                            <h4>Alertas Inteligentes</h4>
+                            <p>Notificaciones automáticas</p>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="features">
-                <div class="feature-item">
-                    <i class="bi bi-graph-up"></i>
-                    <div>
-                        <h4>Monitoreo en Tiempo Real</h4>
-                        <p>Control completo del ambiente sonoro</p>
+            <div class="login-right">
+                <div class="login-header">
+                    <h2>Iniciar Sesión</h2>
+                    <p>Accede al panel de administración</p>
+                </div>
+
+                <div class="error-message" id="errorMessage"></div>
+                <div class="success-message" id="successMessage"></div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Usuario</label>
+                        <div class="input-group">
+                            <i class="bi bi-person"></i>
+                            <input type="text" class="form-control" id="username" placeholder="Ingrese su usuario" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Contraseña</label>
+                        <div class="input-group">
+                            <i class="bi bi-lock"></i>
+                            <input type="password" class="form-control" id="password" placeholder="Ingrese su contraseña" required>
+                        </div>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="remember">
+                            <label class="form-check-label" for="remember">Recordarme</label>
+                        </div>
+                        <a href="#" class="forgot-password">¿Olvidó su contraseña?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn" id="loginBtn">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Iniciar Sesión
+                    </button>
+                </form>
+
+                <div class="loading" id="loading">
+                    Verificando credenciales...
+                </div>
+
+                <div class="social-login">
+                    <p>Síguenos en redes sociales</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/profile.php?id=61578280834592" target="_blank" class="social-icon facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/ruido_cero0/" target="_blank" class="social-icon instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://x.com/PauloMartn38389" target="_blank" class="social-icon twitter">
+                            <i class="bi bi-twitter"></i>
+                        </a>
                     </div>
                 </div>
-                <div class="feature-item">
-                    <i class="bi bi-shield-check"></i>
-                    <div>
-                        <h4>Seguridad Avanzada</h4>
-                        <p>Protección total de datos</p>
-                    </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Principal (oculta inicialmente) -->
+    <div class="main-page" id="mainPage">
+        <!-- Navegación Principal -->
+        <nav class="navbar navbar-expand-lg top-nav">
+            <div class="container">
+                <a class="navbar-brand" href="#"><i class="bi bi-volume-off-fill"></i> RUIDO CERO</a>
+                <div class="ms-auto d-flex align-items-center">
+                    <span class="me-3">Usuario: <strong id="currentUserDisplay"></strong></span>
+                    <button class="btn btn-logout" id="btnLogout">
+                        <i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión
+                    </button>
                 </div>
-                <div class="feature-item">
-                    <i class="bi bi-bell"></i>
-                    <div>
-                        <h4>Alertas Inteligentes</h4>
-                        <p>Notificaciones automáticas</p>
+            </div>
+        </nav>
+
+        <!-- Mensaje de Bienvenida -->
+        <div class="container mt-3">
+            <div class="welcome-message">
+                <h4><i class="bi bi-person-check-fill me-2"></i>¡Bienvenido al Panel de Administración!</h4>
+                <p class="mb-0">Sesión iniciada correctamente</p>
+            </div>
+        </div>
+
+        <!-- Hero / Encabezado -->
+        <div class="hero">
+            <div class="container">
+                <h1>RUIDO CERO</h1>
+                <p>Sistema de Gestión de Ruido Educativo - Panel de Control</p>
+                <div class="mt-4">
+                    <div class="row text-center">
+                        <div class="col-md-4">
+                            <div class="bg-white text-primary p-3 rounded">
+                                <i class="bi bi-graph-up fs-1"></i>
+                                <h5 class="mt-2">Monitoreo Activo</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="bg-white text-success p-3 rounded">
+                                <i class="bi bi-shield-check fs-1"></i>
+                                <h5 class="mt-2">Sistema Seguro</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="bg-white text-warning p-3 rounded">
+                                <i class="bi bi-bell fs-1"></i>
+                                <h5 class="mt-2">Alertas Activas</h5>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="login-right">
-            <div class="login-header">
-                <h2>Iniciar Sesión</h2>
-                <p>Accede al panel de administración</p>
-            </div>
+        <div class="container mt-4">
+            <div class="row">
+                <div class="col-12">
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <h3>Panel de Control Principal</h3>
+                        <p>Desde aquí puedes gestionar todos los aspectos del sistema RUIDO CERO.</p>
 
-            <div class="error-message" id="errorMessage"></div>
-            <div class="success-message" id="successMessage"></div>
-
-            <form id="loginForm">
-                <div class="form-group">
-                    <label class="form-label">Usuario</label>
-                    <div class="input-group">
-                        <i class="bi bi-person"></i>
-                        <input type="text" class="form-control" id="username" placeholder="Ingrese su usuario" required>
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-3">
+                                <div class="border p-3 rounded">
+                                    <h5><i class="bi bi-gear me-2"></i>Configuración del Sistema</h5>
+                                    <p>Ajusta los parámetros de medición y alertas.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="border p-3 rounded">
+                                    <h5><i class="bi bi-bar-chart me-2"></i>Reportes y Estadísticas</h5>
+                                    <p>Visualiza los datos recopilados y genera reportes.</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Contraseña</label>
-                    <div class="input-group">
-                        <i class="bi bi-lock"></i>
-                        <input type="password" class="form-control" id="password" placeholder="Ingrese su contraseña" required>
-                    </div>
-                </div>
-
-                <div class="remember-forgot">
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="remember">
-                        <label class="form-check-label" for="remember">Recordarme</label>
-                    </div>
-                    <a href="#" class="forgot-password">¿Olvidó su contraseña?</a>
-                </div>
-
-                <button type="submit" class="login-btn" id="loginBtn">
-                    <i class="bi bi-box-arrow-in-right"></i>
-                    Iniciar Sesión
-                </button>
-            </form>
-
-            <div class="loading" id="loading">
-                Verificando credenciales...
-            </div>
-
-            <div class="social-login">
-                <p>Síguenos en redes sociales</p>
-                <div class="social-icons">
-                    <a href="https://www.facebook.com/profile.php?id=61578280834592" target="_blank" class="social-icon facebook">
-                        <i class="bi bi-facebook"></i>
-                    </a>
-                    <a href="https://www.instagram.com/ruido_cero0/" target="_blank" class="social-icon instagram">
-                        <i class="bi bi-instagram"></i>
-                    </a>
-                    <a href="https://x.com/PauloMartn38389" target="_blank" class="social-icon twitter">
-                        <i class="bi bi-twitter"></i>
-                    </a>
                 </div>
             </div>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
     <script>
-        // Credenciales de administrador predefinidas
-        const adminCredentials = {
-            'admin': 'admin123',
-            'administrador': 'ruido2025',
-            'director': 'director123'
+        // Variables globales
+        const validCredentials = {
+            'admin': 'admin123'
         };
 
         // Elementos del DOM
         const loginForm = document.getElementById('loginForm');
-        const usernameInput = document.getElementById('username');
-        const passwordInput = document.getElementById('password');
         const loginBtn = document.getElementById('loginBtn');
+        const loading = document.getElementById('loading');
         const errorMessage = document.getElementById('errorMessage');
         const successMessage = document.getElementById('successMessage');
-        const loading = document.getElementById('loading');
+        const loginPage = document.getElementById('loginPage');
+        const mainPage = document.getElementById('mainPage');
 
-        // Función para mostrar mensajes
-        function showMessage(element, message, duration = 3000) {
-            element.textContent = message;
-            element.style.display = 'block';
-            setTimeout(() => {
-                element.style.display = 'none';
-            }, duration);
+        // Verificar si hay una sesión activa al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            checkExistingSession();
+
+            // Event listener para el formulario de login
+            loginForm.addEventListener('submit', handleLogin);
+
+            // Event listener para el botón de logout
+            const btnLogout = document.getElementById('btnLogout');
+            if (btnLogout) {
+                btnLogout.addEventListener('click', handleLogout);
+            }
+        });
+
+        function checkExistingSession() {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            const currentUser = sessionStorage.getItem('currentUser');
+
+            if (isLoggedIn === 'true' && currentUser) {
+                showMainPage(currentUser);
+            }
         }
 
-        // Función para validar credenciales
-        function validateCredentials(username, password) {
-            return adminCredentials[username] === password;
-        }
-
-        // Función para simular carga
-        function showLoading(show) {
-            loading.style.display = show ? 'block' : 'none';
-            loginBtn.disabled = show;
-            loginBtn.style.opacity = show ? '0.6' : '1';
-        }
-
-        // Función para redireccionar al dashboard
-        function redirectToDashboard(username) {
-            showMessage(successMessage, '¡Inicio de sesión exitoso! Redirigiendo...');
-
-            setTimeout(() => {
-                if (username === 'admin' || username === 'administrador' || username === 'director') {
-                    window.location.href = 'contacto.html';
-                } else {
-                    window.location.href = 'dashboard.html';
-                }
-            }, 2000);
-        }
-
-        // Event listener para el formulario
-        loginForm.addEventListener('submit', function(e) {
+        function handleLogin(e) {
             e.preventDefault();
 
-            const username = usernameInput.value.trim();
-            const password = passwordInput.value.trim();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
 
-            // Validar campos vacíos
-            if (!username || !password) {
-                showMessage(errorMessage, 'Por favor, complete todos los campos');
-                return;
-            }
+            // Ocultar mensajes anteriores
+            hideMessages();
 
             // Mostrar loading
-            showLoading(true);
+            showLoading();
 
-            // Simular verificación de credenciales
+            // Simular verificación de credenciales (1.5 segundos de delay)
             setTimeout(() => {
-                if (validateCredentials(username, password)) {
-                    showLoading(false);
-                    redirectToDashboard(username);
+                if (validCredentials[username] && validCredentials[username] === password) {
+                    // Login exitoso
+                    showSuccessMessage('¡Inicio de sesión exitoso! Redirigiendo...');
+
+                    // Guardar sesión
+                    sessionStorage.setItem('isLoggedIn', 'true');
+                    sessionStorage.setItem('currentUser', username);
+
+                    if (remember) {
+                        localStorage.setItem('rememberUser', username);
+                    } else {
+                        localStorage.removeItem('rememberUser');
+                    }
+
+                    // Redirigir a la página principal después de 1.5 segundos
+                    setTimeout(() => {
+                        showMainPage(username);
+                    }, 1500);
+
                 } else {
-                    showLoading(false);
-                    showMessage(errorMessage, 'Usuario o contraseña incorrectos');
-                    passwordInput.value = '';
-                    passwordInput.focus();
+                    // Login fallido
+                    showErrorMessage('Usuario o contraseña incorrectos. Intente nuevamente.');
+                    resetLoginButton();
                 }
+
+                // Ocultar loading
+                hideLoading();
             }, 1500);
-        });
-
-        // Validación en tiempo real
-        function validateForm() {
-            const username = usernameInput.value.trim();
-            const password = passwordInput.value.trim();
-
-            loginBtn.disabled = !username || !password;
         }
 
-        usernameInput.addEventListener('input', validateForm);
-        passwordInput.addEventListener('input', validateForm);
+        function handleLogout() {
+            // Limpiar sesión
+            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('currentUser');
 
-        // Inicializar validación
-        validateForm();
+            // Mostrar página de login
+            showLoginPage();
 
-        // Efecto de entrada
-        document.addEventListener('DOMContentLoaded', function() {
-            const container = document.querySelector('.login-container');
-            container.style.opacity = '0';
-            container.style.transform = 'translateY(50px)';
+            // Limpiar formulario
+            document.getElementById('loginForm').reset();
+        }
 
-            setTimeout(() => {
-                container.style.transition = 'all 0.6s ease';
-                container.style.opacity = '1';
-                container.style.transform = 'translateY(0)';
-            }, 100);
-        });
+        function showMainPage(username) {
+            // Actualizar nombre de usuario en la página principal
+            const currentUserDisplay = document.getElementById('currentUserDisplay');
+            if (currentUserDisplay) {
+                currentUserDisplay.textContent = username;
+            }
 
-        // Manejar tecla Enter
-        document.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter' && !loginBtn.disabled) {
-                loginForm.dispatchEvent(new Event('submit'));
+            // Mostrar página principal y ocultar login
+            loginPage.style.display = 'none';
+            mainPage.style.display = 'block';
+
+            // Cambiar el fondo del body para la página principal
+            document.body.style.background = '#f4f6f9';
+        }
+
+        function showLoginPage() {
+            // Mostrar página de login y ocultar principal
+            loginPage.style.display = 'flex';
+            mainPage.style.display = 'none';
+
+            // Restaurar el fondo del body para el login
+            document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+
+
+            hideMessages();
+        }
+
+        function showLoading() {
+            loading.style.display = 'block';
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Verificando...';
+        }
+
+        function hideLoading() {
+            loading.style.display = 'none';
+        }
+
+        function resetLoginButton() {
+            loginBtn.disabled = false;
+            loginBtn.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión';
+        }
+
+        function showErrorMessage(message) {
+            errorMessage.innerHTML = '<i class="bi bi-exclamation-triangle"></i> ' + message;
+            errorMessage.style.display = 'block';
+            successMessage.style.display = 'none';
+        }
+
+        function showSuccessMessage(message) {
+            successMessage.innerHTML = '<i class="bi bi-check-circle"></i> ' + message;
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+        }
+
+        function hideMessages() {
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+        }
+
+        // Cargar usuario recordado si existe
+        window.addEventListener('load', function() {
+            const rememberUser = localStorage.getItem('rememberUser');
+            if (rememberUser) {
+                document.getElementById('username').value = rememberUser;
+                document.getElementById('remember').checked = true;
             }
         });
     </script>
+
 </body>
 
 </html>
