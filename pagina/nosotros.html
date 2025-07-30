@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RUIDO CERO - Sobre Nosotros</title>
+    <title>Sobre Nosotros - RUIDO CERO</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -75,25 +75,6 @@
             background-color: rgba(37, 99, 235, 0.05);
         }
 
-        .login-btn {
-            background-color: var(--primary-color) !important;
-            color: white !important;
-            border: none !important;
-            font-weight: 600 !important;
-            margin-left: 1rem !important;
-            padding: 0.75rem 1.5rem !important;
-            border-radius: 0.5rem !important;
-            transition: all 0.3s ease !important;
-            box-shadow: var(--shadow-sm) !important;
-        }
-
-        .login-btn:hover {
-            background-color: var(--secondary-color) !important;
-            color: white !important;
-            transform: translateY(-1px) !important;
-            box-shadow: var(--shadow-md) !important;
-        }
-
         /* Top social bar */
         .top-social-bar {
             background-color: var(--text-primary);
@@ -114,11 +95,18 @@
             transform: translateY(-1px);
         }
 
+        .top-social-bar i:not(a i) {
+            color: white;
+            margin-left: 1rem;
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
         /* Hero Section */
         .hero-section {
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
-            padding: 4rem 0;
+            padding: 5rem 0;
             position: relative;
             overflow: hidden;
         }
@@ -144,7 +132,7 @@
             font-family: 'Playfair Display', serif;
             font-size: 3.5rem;
             font-weight: 700;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             letter-spacing: -0.025em;
         }
 
@@ -152,46 +140,8 @@
             font-size: 1.25rem;
             font-weight: 400;
             opacity: 0.9;
-            max-width: 600px;
+            max-width: 700px;
             margin: 0 auto;
-        }
-
-        /* Search Bar */
-        .search-section {
-            padding: 2rem 0;
-            background-color: var(--bg-white);
-        }
-
-        .search-container {
-            max-width: 600px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 1rem 1.5rem 1rem 3rem;
-            border: 2px solid var(--border-light);
-            border-radius: 2rem;
-            font-size: 1rem;
-            background-color: var(--bg-white);
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .search-input:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-secondary);
-            font-size: 1.1rem;
         }
 
         /* Main Content Layout */
@@ -227,6 +177,38 @@
             border-bottom: 2px solid var(--border-light);
         }
 
+        .section-nav {
+            list-style: none;
+            padding: 0;
+        }
+
+        .section-nav li {
+            margin-bottom: 0.75rem;
+        }
+
+        .section-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.75rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            padding-left: 0.5rem;
+        }
+
+        .section-nav a:hover {
+            color: var(--primary-color);
+            background-color: rgba(37, 99, 235, 0.05);
+            padding-left: 1rem;
+        }
+
+        .section-nav a i {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
         .contact-card {
             background-color: var(--bg-light);
             padding: 1.5rem;
@@ -259,52 +241,6 @@
 
         .contact-item a:hover {
             color: var(--primary-color);
-        }
-
-        .office-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .office-list li {
-            padding: 0.75rem 0;
-            border-bottom: 1px solid var(--border-light);
-            color: var(--text-secondary);
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-        }
-
-        .office-list li:last-child {
-            border-bottom: none;
-        }
-
-        .office-list li i {
-            color: var(--primary-color);
-            margin-top: 0.25rem;
-        }
-
-        .section-nav {
-            list-style: none;
-            padding: 0;
-        }
-
-        .section-nav li {
-            margin-bottom: 0.5rem;
-        }
-
-        .section-nav a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            padding: 0.5rem 0;
-            display: block;
-            border-radius: 0.25rem;
-            transition: all 0.3s ease;
-        }
-
-        .section-nav a:hover {
-            color: var(--primary-color);
-            padding-left: 0.5rem;
         }
 
         .social-links {
@@ -391,29 +327,118 @@
             margin-bottom: 0;
         }
 
-        .values-list {
-            list-style: none;
-            padding: 0;
+        .card-content ul {
+            padding-left: 1.5rem;
         }
 
-        .values-list li {
-            padding: 1rem 0;
-            border-bottom: 1px solid var(--border-light);
+        .card-content ul li {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
         }
 
-        .values-list li:last-child {
-            border-bottom: none;
+        /* Team Members */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .team-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .team-age {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Values Grid */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .value-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 4rem;
+            height: 4rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-radius: 1rem;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
         }
 
         .value-title {
             font-weight: 600;
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
         }
 
         .value-description {
             color: var(--text-secondary);
             line-height: 1.6;
+            font-size: 0.95rem;
         }
 
         /* Image Placeholders */
@@ -462,7 +487,6 @@
         .fade-in:nth-child(2) { animation-delay: 0.2s; }
         .fade-in:nth-child(3) { animation-delay: 0.3s; }
         .fade-in:nth-child(4) { animation-delay: 0.4s; }
-        .fade-in:nth-child(5) { animation-delay: 0.5s; }
 
         @keyframes fadeInUp {
             to {
@@ -488,16 +512,20 @@
             
             .sidebar {
                 margin-bottom: 2rem;
+                position: relative;
+                top: 0;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
             }
 
             .social-links {
                 justify-content: flex-start;
-            }
-
-            .login-btn {
-                margin-left: 0 !important;
-                margin-top: 0.5rem !important;
-                width: 100%;
             }
         }
 
@@ -519,6 +547,12 @@
             .card-title {
                 font-size: 1.5rem;
             }
+
+            .team-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2rem;
+            }
         }
     </style>
 </head>
@@ -527,7 +561,7 @@
     <!-- Top Social Bar -->
     <div class="top-social-bar">
         <div class="container-fluid">
-            <div class="d-flex justify-content-end">
+            <div class="d-flex justify-content-end align-items-center">
                 <a href="https://www.instagram.com/" target="_blank" title="Instagram">
                     <i class="bi bi-instagram"></i>
                 </a>
@@ -537,6 +571,7 @@
                 <a href="https://twitter.com/" target="_blank" title="Twitter">
                     <i class="bi bi-twitter"></i>
                 </a>
+                <i class="bi bi-person-circle"></i>
             </div>
         </div>
     </div>
@@ -554,12 +589,12 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link active" href="index.html">
+                            <a class="nav-link" href="index.html">
                                 <i class="bi bi-house"></i> Inicio
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="nosotros.html">
+                            <a class="nav-link active" href="nosotros.html">
                                 <i class="bi bi-people"></i> Sobre Nosotros
                             </a>
                         </li>
@@ -573,11 +608,6 @@
                                 <i class="bi bi-telephone"></i> Contacto
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link login-btn" href="login.html">
-                                <i class="bi bi-person-lock"></i> Iniciar Sesión
-                            </a>
-                        </li>
                     </ul>
                 </div>
             </div>
@@ -588,18 +618,8 @@
     <section class="hero-section">
         <div class="container">
             <div class="hero-content">
-                <h1 class="hero-title">SOBRE NOSOTROS</h1>
-                <p class="hero-subtitle">Conoce más sobre nuestra misión, visión y valores que nos impulsan a crear ambientes educativos excepcionales</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Search Section -->
-    <section class="search-section">
-        <div class="container">
-            <div class="search-container">
-                <i class="bi bi-search search-icon"></i>
-                <input type="text" class="search-input" placeholder="Buscar información...">
+                <h1 class="hero-title">Sobre Nosotros</h1>
+                <p class="hero-subtitle">En RUIDO CERO nos apasiona crear ambientes acústicamente perfectos que mejoren tu calidad de vida y trabajo.</p>
             </div>
         </div>
     </section>
@@ -610,58 +630,54 @@
             <!-- Sidebar -->
             <div class="col-lg-3">
                 <div class="sidebar">
+                    <!-- Navigation Section -->
+                    <div class="sidebar-section">
+                        <h5 class="sidebar-title">En esta página</h5>
+                        <ul class="section-nav">
+                            <li>
+                                <a href="#nosotros">
+                                    <i class="bi bi-info-circle"></i>
+                                    Quiénes somos
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#creadores">
+                                    <i class="bi bi-people-fill"></i>
+                                    Creadores
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#servicios">
+                                    <i class="bi bi-tools"></i>
+                                    Servicios
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#valores">
+                                    <i class="bi bi-heart-fill"></i>
+                                    Valores
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
                     <!-- Contact Section -->
                     <div class="sidebar-section">
-                        <h5 class="sidebar-title">
-                            <i class="bi bi-telephone me-2"></i>Contacto
-                        </h5>
+                        <h5 class="sidebar-title">Contacto</h5>
                         <div class="contact-card">
                             <div class="contact-item">
-                                <i class="bi bi-whatsapp"></i>
-                                <a href="https://wa.me/573155181064" target="_blank">315 518 1064</a>
+                                <i class="bi bi-telephone"></i>
+                                <a href="tel:+573155181064">315 518 1064</a>
+                            </div>
+                            <div class="contact-item">
+                                <i class="bi bi-envelope"></i>
+                                <a href="mailto:info@ruidocero.com">info@ruidocero.com</a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Offices Section -->
-                    <div class="sidebar-section">
-                        <h5 class="sidebar-title">
-                            <i class="bi bi-geo-alt me-2"></i>Oficinas
-                        </h5>
-                        <ul class="office-list">
-                            <li>
-                                <i class="bi bi-building"></i>
-                                <span>Oficina 1: Calle 91A #65-25</span>
-                            </li>
-                            <li>
-                                <i class="bi bi-building"></i>
-                                <span>Oficina 2: Cra 75 #80C-12, Medellín</span>
-                            </li>
-                            <li>
-                                <i class="bi bi-building"></i>
-                                <span>Oficina 3: Calle 99C #74-27, Pedregal</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Navigation Section -->
-                    <div class="sidebar-section">
-                        <h5 class="sidebar-title">
-                            <i class="bi bi-list me-2"></i>Secciones
-                        </h5>
-                        <ul class="section-nav">
-                            <li><a href="#mision">Misión</a></li>
-                            <li><a href="#vision">Visión</a></li>
-                            <li><a href="#valores">Valores Corporativos</a></li>
-                            <li><a href="#calidad">Política de Calidad</a></li>
-                        </ul>
-                    </div>
-
                     <!-- Social Links -->
                     <div class="sidebar-section">
-                        <h5 class="sidebar-title">
-                            <i class="bi bi-share me-2"></i>Síguenos
-                        </h5>
                         <div class="social-links">
                             <a href="https://www.instagram.com/" target="_blank" class="social-link">
                                 <i class="bi bi-instagram"></i>
@@ -680,50 +696,91 @@
             <!-- Main Content -->
             <div class="col-lg-9">
                 <div class="content-section">
-                    <!-- Welcome Card -->
-                    <div class="content-card fade-in" id="bienvenida">
+                    <!-- About Us Card -->
+                    <div class="content-card fade-in" id="nosotros">
                         <div class="card-header">
                             <div class="card-icon">
-                                <i class="bi bi-house-heart"></i>
+                                <i class="bi bi-info-circle-fill"></i>
                             </div>
-                            <h2 class="card-title">Bienvenidos a Ruido Cero</h2>
+                            <h2 class="card-title">Quiénes somos</h2>
                         </div>
                         <div class="card-content">
-                            <p>Somos una organización dedicada a promover ambientes escolares tranquilos y propicios para el aprendizaje. Nuestro compromiso es crear espacios educativos donde el silencio y la concentración permitan el desarrollo óptimo de estudiantes y educadores.</p>
+                            <p>
+                                RUIDO CERO nace de la visión de expertos en acústica industrial y ambiental, con más de 10 años de experiencia en el diseño y ejecución de proyectos acústicos en oficinas, estudios, restaurantes y espacios residenciales. Nuestro enfoque profesional combina tecnología avanzada, materiales de alta calidad y un firme compromiso con la sostenibilidad.
+                            </p>
+                            <p>
+                                Creemos que el control del ruido no solo mejora la experiencia auditiva, sino que también aumenta la productividad, el confort y el bienestar general. Por eso, trabajamos mano a mano con nuestros clientes, ofreciéndoles una asesoría integral desde el diagnóstico hasta el seguimiento post‑instalación.
+                            </p>
                             <div class="image-placeholder">
-                                [ Imagen Principal - Ambiente Escolar Tranquilo ]
+                                [ Imagen del equipo de trabajo ]
                             </div>
                         </div>
                     </div>
 
-                    <!-- Mission Card -->
-                    <div class="content-card fade-in" id="mision">
+                    <!-- Creators Card -->
+                    <div class="content-card fade-in" id="creadores">
                         <div class="card-header">
                             <div class="card-icon">
-                                <i class="bi bi-target"></i>
+                                <i class="bi bi-people-fill"></i>
                             </div>
-                            <h2 class="card-title">Nuestra Misión</h2>
+                            <h2 class="card-title">Nuestros creadores</h2>
                         </div>
                         <div class="card-content">
-                            <p>Trabajamos para eliminar el ruido excesivo en instituciones educativas, implementando soluciones acústicas innovadoras que mejoren la calidad del ambiente de aprendizaje y contribuyan al bienestar de toda la comunidad educativa.</p>
-                            <div class="image-placeholder">
-                                [ Imagen - Soluciones Acústicas Innovadoras ]
+                            <p>La página fue creada por:</p>
+                            
+                            <div class="team-grid">
+                                <div class="team-member">
+                                    <div class="team-avatar">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+                                    <h4 class="team-name">Samuel Amaya Macías</h4>
+                                    <p class="team-age">17 años</p>
+                                    <p class="team-role">Estudiante de Desarrollo de Software</p>
+                                </div>
+                                
+                                <div class="team-member">
+                                    <div class="team-avatar">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+                                    <h4 class="team-name">Tomas Monsalve Álvarez</h4>
+                                    <p class="team-age">16 años</p>
+                                    <p class="team-role">Estudiante de Desarrollo de Software</p>
+                                </div>
+                                
+                                <div class="team-member">
+                                    <div class="team-avatar">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+                                    <h4 class="team-name">Jerónimo Macías Serna</h4>
+                                    <p class="team-age">17 años</p>
+                                    <p class="team-role">Estudiante de Desarrollo de Software</p>
+                                </div>
                             </div>
+                            
+                            <p class="mt-4">
+                                Todos somos estudiantes del grado 11‑3 en la Institución Educativa República de Uruguay, cursando media técnica en Desarrollo de Software.
+                            </p>
                         </div>
                     </div>
 
-                    <!-- Vision Card -->
-                    <div class="content-card fade-in" id="vision">
+                    <!-- Services Card -->
+                    <div class="content-card fade-in" id="servicios">
                         <div class="card-header">
                             <div class="card-icon">
-                                <i class="bi bi-eye"></i>
+                                <i class="bi bi-tools"></i>
                             </div>
-                            <h2 class="card-title">Nuestra Visión</h2>
+                            <h2 class="card-title">Nuestros Servicios</h2>
                         </div>
                         <div class="card-content">
-                            <p>Ser líderes en la creación de ambientes educativos acústicamente óptimos, reconocidos por nuestra excelencia en el diseño e implementación de soluciones que promuevan la concentración y el aprendizaje efectivo a nivel nacional e internacional.</p>
+                            <p>En RUIDO CERO ofrecemos soluciones personalizadas en:</p>
+                            <ul>
+                                <li>Diagnóstico acústico y análisis de fuente de ruido.</li>
+                                <li>Diseño e instalación de materiales absorbentes y barreras acústicas.</li>
+                                <li>Monitoreo acústico y seguimiento post-instalación.</li>
+                                <li>Consultoría personalizada para oficinas, estudios, restaurantes y más.</li>
+                            </ul>
                             <div class="image-placeholder">
-                                [ Imagen - Visión de Liderazgo Educativo ]
+                                [ Imagen de nuestros servicios ]
                             </div>
                         </div>
                     </div>
@@ -732,47 +789,44 @@
                     <div class="content-card fade-in" id="valores">
                         <div class="card-header">
                             <div class="card-icon">
-                                <i class="bi bi-gem"></i>
+                                <i class="bi bi-heart-fill"></i>
                             </div>
-                            <h2 class="card-title">Valores Corporativos</h2>
+                            <h2 class="card-title">Nuestros Valores</h2>
                         </div>
                         <div class="card-content">
-                            <ul class="values-list">
-                                <li>
-                                    <div class="value-title">Excelencia</div>
-                                    <div class="value-description">Buscamos la perfección en cada proyecto que realizamos, garantizando los más altos estándares de calidad.</div>
-                                </li>
-                                <li>
-                                    <div class="value-title">Innovación</div>
-                                    <div class="value-description">Implementamos tecnologías de vanguardia en soluciones acústicas para mantener nuestro liderazgo en el sector.</div>
-                                </li>
-                                <li>
-                                    <div class="value-title">Compromiso</div>
-                                    <div class="value-description">Nos dedicamos completamente al bienestar educativo y al desarrollo integral de la comunidad.</div>
-                                </li>
-                                <li>
-                                    <div class="value-title">Responsabilidad</div>
-                                    <div class="value-description">Actuamos con ética y profesionalismo en todos nuestros servicios y relaciones comerciales.</div>
-                                </li>
-                                <li>
-                                    <div class="value-title">Sostenibilidad</div>
-                                    <div class="value-description">Promovemos soluciones ambientalmente responsables y duraderas en el tiempo.</div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Quality Policy Card -->
-                    <div class="content-card fade-in" id="calidad">
-                        <div class="card-header">
-                            <div class="card-icon">
-                                <i class="bi bi-award"></i>
+                            <div class="values-grid">
+                                <div class="value-card">
+                                    <div class="value-icon">
+                                        <i class="bi bi-people-fill"></i>
+                                    </div>
+                                    <h4 class="value-title">Empatía</h4>
+                                    <p class="value-description">Escuchamos y comprendemos tus necesidades reales.</p>
+                                </div>
+                                
+                                <div class="value-card">
+                                    <div class="value-icon">
+                                        <i class="bi bi-check2-circle"></i>
+                                    </div>
+                                    <h4 class="value-title">Profesionalismo</h4>
+                                    <p class="value-description">Trabajo eficiente, serio y de alta calidad.</p>
+                                </div>
+                                
+                                <div class="value-card">
+                                    <div class="value-icon">
+                                        <i class="bi bi-gear-fill"></i>
+                                    </div>
+                                    <h4 class="value-title">Innovación</h4>
+                                    <p class="value-description">Buscamos siempre soluciones acústicas con tecnología de punta.</p>
+                                </div>
+                                
+                                <div class="value-card">
+                                    <div class="value-icon">
+                                        <i class="bi bi-leaf-fill"></i>
+                                    </div>
+                                    <h4 class="value-title">Sostenibilidad</h4>
+                                    <p class="value-description">Usamos materiales ecológicos y sabiamente seleccionados.</p>
+                                </div>
                             </div>
-                            <h2 class="card-title">Política de Calidad</h2>
-                        </div>
-                        <div class="card-content">
-                            <p>En Ruido Cero nos comprometemos a ofrecer servicios de la más alta calidad, cumpliendo con estándares internacionales de acústica educativa y manteniendo un proceso de mejora continua que garantice la satisfacción total de nuestros clientes.</p>
-                            <p>Certificamos nuestros procesos bajo normas ISO y realizamos seguimiento constante de nuestros proyectos para asegurar resultados excepcionales en cada implementación.</p>
                         </div>
                     </div>
                 </div>
@@ -805,23 +859,6 @@
             });
         });
 
-        // Add search functionality
-        const searchInput = document.querySelector('.search-input');
-        searchInput.addEventListener('input', function(e) {
-            const searchTerm = e.target.value.toLowerCase();
-            const contentCards = document.querySelectorAll('.content-card');
-            
-            contentCards.forEach(card => {
-                const cardText = card.textContent.toLowerCase();
-                if (cardText.includes(searchTerm) || searchTerm === '') {
-                    card.style.display = 'block';
-                    card.style.opacity = '1';
-                } else {
-                    card.style.opacity = '0.3';
-                }
-            });
-        });
-
         // Add hover effects for interactive elements
         document.querySelectorAll('.content-card').forEach(card => {
             card.addEventListener('mouseenter', function() {
@@ -850,6 +887,38 @@
         document.querySelectorAll('.content-card').forEach(card => {
             observer.observe(card);
         });
+
+        // Add active state to sidebar navigation
+        const sidebarLinks = document.querySelectorAll('.section-nav a');
+        const sections = document.querySelectorAll('.content-card[id]');
+
+        const highlightNavigation = () => {
+            const scrollPosition = window.scrollY + 100;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    sidebarLinks.forEach(link => {
+                        link.style.color = 'var(--text-secondary)';
+                        link.style.backgroundColor = 'transparent';
+                        link.style.paddingLeft = '0.5rem';
+                    });
+
+                    const activeLink = document.querySelector(`.section-nav a[href="#${sectionId}"]`);
+                    if (activeLink) {
+                        activeLink.style.color = 'var(--primary-color)';
+                        activeLink.style.backgroundColor = 'rgba(37, 99, 235, 0.05)';
+                        activeLink.style.paddingLeft = '1rem';
+                    }
+                }
+            });
+        };
+
+        window.addEventListener('scroll', highlightNavigation);
+        window.addEventListener('load', highlightNavigation);
     </script>
 </body>
 
