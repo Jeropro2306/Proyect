@@ -2,13 +2,16 @@
     color: yellow;
 }
 .size-img {
-    margin: 200px;
+    margin: 300px;
     margin-right: auto
     margin-left: auto;
 }
 class-p {
     color: blue;
 }
- 
-    
-)
+img{
+    object-fit: cover;
+    margin: 700px;
+    margin-right: 500px;
+    margin-left: 500px;
+}
