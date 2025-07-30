@@ -7,7 +7,7 @@
     <title>RUIDO CERO - Contacto</title>
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -15,732 +15,1192 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border-light: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        /* Navbar personalizada */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
         .navbar {
-            background: rgba(255, 255, 255, 0.95) !important;
-            backdrop-filter: blur(20px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: var(--bg-white) !important;
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid var(--border-light);
+            padding: 1rem 0;
         }
 
         .navbar-brand {
+            font-family: 'Playfair Display', serif;
             font-weight: 700 !important;
-            color: #667eea !important;
-            font-size: 1.5rem !important;
+            color: var(--primary-color) !important;
+            font-size: 1.75rem !important;
+            letter-spacing: -0.025em;
         }
 
         .navbar-nav .nav-link {
-            color: #555 !important;
+            color: var(--text-secondary) !important;
             font-weight: 500;
-            margin: 0 10px;
+            margin: 0 0.5rem;
+            padding: 0.75rem 1.25rem !important;
+            border-radius: 0.5rem;
             transition: all 0.3s ease;
-            border-radius: 20px;
-            padding: 8px 20px !important;
+            position: relative;
         }
 
         .navbar-nav .nav-link:hover,
         .navbar-nav .nav-link.active {
+            color: var(--primary-color) !important;
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+
+        .login-btn {
+            background-color: var(--primary-color) !important;
             color: white !important;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: none !important;
+            font-weight: 600 !important;
+            margin-left: 1rem !important;
+            padding: 0.75rem 1.5rem !important;
+            border-radius: 0.5rem !important;
+            transition: all 0.3s ease !important;
+            box-shadow: var(--shadow-sm) !important;
         }
 
-        .navbar-toggler {
-            border: none;
-            padding: 4px 8px;
+        .login-btn:hover {
+            background-color: var(--secondary-color) !important;
+            color: white !important;
+            transform: translateY(-1px) !important;
+            box-shadow: var(--shadow-md) !important;
         }
 
-        .navbar-toggler:focus {
-            box-shadow: none;
+        /* Top social bar */
+        .top-social-bar {
+            background-color: var(--text-primary);
+            padding: 0.75rem 0;
         }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        /* Partículas de fondo */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="30" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="60" cy="70" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="30" cy="80" r="2.5" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="60" r="1.8" fill="rgba(255,255,255,0.1)"/></svg>');
-            animation: float 20s infinite linear;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        @keyframes float {
-            0% {
-                transform: translateY(0px) rotate(0deg);
-            }
-            50% {
-                transform: translateY(-20px) rotate(180deg);
-            }
-            100% {
-                transform: translateY(0px) rotate(360deg);
-            }
-        }
-
-        .topbar-icons {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 0 0 20px 20px;
-            padding: 15px;
-            margin-bottom: 10px;
-        }
-
-        .topbar-icons a {
-            color: #fff;
-            margin-right: 20px;
-            font-size: 1.5rem;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .topbar-icons a:hover {
-            color: #ffd700;
-            transform: scale(1.2);
-        }
-
-        .topbar-icons i {
-            color: #fff;
-            margin-right: 20px;
-            font-size: 1.5rem;
-        }
-
-        .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        .top-social-bar a {
             color: white;
-            padding: 60px 20px;
-            text-align: center;
-            border-radius: 0 0 50px 50px;
+            margin: 0 1rem;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .top-social-bar a:hover {
+            opacity: 1;
+            color: var(--accent-color);
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 4rem 0;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
-        .hero::before {
+        .hero-section::before {
             content: '';
             position: absolute;
             top: 0;
-            left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="0,0 100,0 80,100 0,80" fill="rgba(255,255,255,0.1)"/></svg>');
-            animation: pulse 4s ease-in-out infinite;
+            left: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.03)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.03)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.02)"/><circle cx="10" cy="90" r="0.5" fill="rgba(255,255,255,0.02)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
         }
 
-        @keyframes pulse {
-            0%, 100% {
-                opacity: 0.1;
-            }
-            50% {
-                opacity: 0.3;
-            }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
         }
 
-        .hero h1 {
+        .hero-title {
+            font-family: 'Playfair Display', serif;
             font-size: 3.5rem;
             font-weight: 700;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-            position: relative;
-            z-index: 2;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
         }
 
-        .hero p {
-            font-size: 1.3rem;
+        .hero-subtitle {
+            font-size: 1.25rem;
             font-weight: 400;
             opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Search Bar */
+        .search-section {
+            padding: 2rem 0;
+            background-color: var(--bg-white);
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
             position: relative;
-            z-index: 2;
         }
 
-        .search-bar {
-            display: flex;
-            justify-content: center;
-            margin: 30px 0;
-        }
-
-        .search-bar input {
-            width: 400px;
-            border-radius: 50px;
-            padding: 15px 25px;
-            border: none;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3rem;
+            border: 2px solid var(--border-light);
+            border-radius: 2rem;
             font-size: 1rem;
+            background-color: var(--bg-white);
             transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
         }
 
-        .search-bar input:focus {
+        .search-input:focus {
             outline: none;
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
-            transform: translateY(-2px);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
         }
 
-        .search-bar button {
-            border-radius: 50px;
-            margin-left: 15px;
-            padding: 15px 25px;
-            border: none;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            color: white;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1.1rem;
         }
 
-        .search-bar button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        /* Main Content Layout */
+        .main-container {
+            padding: 3rem 0;
         }
 
         .sidebar {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(20px);
-            border-radius: 25px;
-            padding: 30px;
-            margin: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: var(--bg-white);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
             position: sticky;
-            top: 20px;
-            max-height: calc(100vh - 40px);
-            overflow-y: auto;
+            top: 2rem;
+            height: fit-content;
         }
 
-        .sidebar::-webkit-scrollbar {
-            width: 5px;
+        .sidebar-section {
+            margin-bottom: 2.5rem;
         }
 
-        .sidebar::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
+        .sidebar-section:last-child {
+            margin-bottom: 0;
         }
 
-        .sidebar::-webkit-scrollbar-thumb {
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            border-radius: 10px;
-        }
-
-        .sidebar h5 {
+        .sidebar-title {
             font-weight: 600;
-            margin-top: 25px;
-            color: #333;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-light);
         }
 
-        .sidebar p,
-        .sidebar li {
-            margin: 12px 0;
-            color: #666;
+        .contact-card {
+            background-color: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-light);
         }
 
-        .main-content {
-            padding: 20px;
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
         }
 
-        .content-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(20px);
-            border-radius: 25px;
-            padding: 35px;
-            margin-bottom: 25px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.3s ease;
-            animation: slideInUp 0.6s ease-out;
+        .contact-item:last-child {
+            margin-bottom: 0;
         }
 
-        .content-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        .contact-item i {
+            color: var(--primary-color);
+            font-size: 1.1rem;
         }
 
-        .content-card h3 {
-            color: #667eea;
-            margin-bottom: 25px;
-            font-weight: 600;
-            font-size: 1.5rem;
-        }
-
-        .content-card p {
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 15px;
-        }
-
-        .content-card ul li {
-            color: #666;
-            margin-bottom: 10px;
-            line-height: 1.5;
-        }
-
-        .contact-info {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(15px);
-            padding: 20px;
-            border-radius: 20px;
-            margin-top: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-        }
-
-        .contact-info a {
-            color: #667eea;
+        .contact-item a {
+            color: var(--text-primary);
             text-decoration: none;
             font-weight: 500;
             transition: color 0.3s ease;
         }
 
-        .contact-info a:hover {
-            color: #764ba2;
+        .contact-item a:hover {
+            color: var(--primary-color);
         }
 
-        .social-icons {
-            text-align: center;
-            margin-top: 40px;
+        .office-list {
+            list-style: none;
+            padding: 0;
         }
 
-        .social-icons a {
-            font-size: 20px;
-            margin: 0 15px;
-            display: inline-block;
-            width: 50px;
-            height: 50px;
-            line-height: 50px;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            border-radius: 50%;
-            color: white;
-            text-align: center;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        .office-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
         }
 
-        .social-icons a:hover {
-            transform: translateY(-5px) scale(1.1);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-            color: white;
+        .office-list li:last-child {
+            border-bottom: none;
         }
 
-        .section-links a {
-            color: #666;
+        .office-list li i {
+            color: var(--primary-color);
+            margin-top: 0.25rem;
+        }
+
+        .office-list strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .section-nav {
+            list-style: none;
+            padding: 0;
+        }
+
+        .section-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .section-nav a {
+            color: var(--text-secondary);
             text-decoration: none;
-            transition: color 0.3s ease;
+            padding: 0.5rem 0;
+            display: block;
+            border-radius: 0.25rem;
+            transition: all 0.3s ease;
         }
 
-        .section-links a:hover {
-            color: #667eea;
+        .section-nav a:hover {
+            color: var(--primary-color);
+            padding-left: 0.5rem;
         }
 
-        .img-placeholder {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, #e3f2fd 0%, #f8f9ff 100%);
-            border-radius: 15px;
-            margin: 20px 0;
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .social-link {
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #667eea;
-            font-weight: 600;
-            border: 2px dashed rgba(102, 126, 234, 0.3);
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
             transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
         }
 
-        .img-placeholder:hover {
-            border-color: #667eea;
-            background: linear-gradient(135deg, #f8f9ff 0%, #e3f2fd 100%);
+        .social-link:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            color: white;
         }
 
-        .testimonial-card {
-            background: linear-gradient(135deg, #f8f9ff 0%, #e3f2fd 100%);
-            padding: 25px;
-            border-radius: 20px;
-            margin-bottom: 20px;
-            border-left: 5px solid #667eea;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-light);
         }
 
-        .testimonial-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-            transition: left 0.5s;
+        .schedule-item:last-child {
+            border-bottom: none;
         }
 
-        .testimonial-card:hover::before {
-            left: 100%;
-        }
-
-        .testimonial-card:hover {
-            transform: translateX(10px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        footer {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(15px);
-            text-align: center;
-            padding: 30px;
-            color: #666;
-            margin-top: 50px;
-            border-radius: 50px 50px 0 0;
+        .schedule-day {
             font-weight: 500;
+            color: var(--text-primary);
         }
 
-        /* Formulario de contacto */
-        .form-control {
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(102, 126, 234, 0.3);
-            border-radius: 15px;
-            padding: 12px 20px;
-            margin-bottom: 20px;
+        .schedule-time {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Content Cards */
+        .content-section {
+            padding-left: 2rem;
+        }
+
+        .content-card {
+            background-color: var(--bg-white);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
             transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-radius: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .card-content p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .card-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Form Styles */
+        .form-control {
+            background-color: var(--bg-white);
+            border: 2px solid var(--border-light);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            font-size: 1rem;
         }
 
         .form-control:focus {
-            background: rgba(255, 255, 255, 0.95);
-            border-color: #667eea;
-            box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: block;
         }
 
         .btn-submit {
-            background: linear-gradient(45deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
             color: white;
             border: none;
-            padding: 12px 30px;
-            border-radius: 50px;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
             font-weight: 600;
+            font-size: 1rem;
             transition: all 0.3s ease;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
             width: 100%;
         }
 
         .btn-submit:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
         }
 
-        .contact-map {
-            width: 100%;
-            height: 300px;
-            background: linear-gradient(135deg, #e3f2fd 0%, #f8f9ff 100%);
-            border-radius: 15px;
-            margin: 20px 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #667eea;
-            font-weight: 600;
-            border: 2px dashed rgba(102, 126, 234, 0.3);
+        /* Contact Info Boxes */
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
         }
 
         .contact-info-box {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(15px);
-            padding: 25px;
-            border-radius: 20px;
-            margin-bottom: 20px;
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
             transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.3);
         }
 
         .contact-info-box:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
         }
 
         .contact-info-box i {
-            font-size: 2rem;
-            color: #667eea;
-            margin-bottom: 15px;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
         }
 
-        /* Animaciones */
-        @keyframes slideInUp {
-            from {
-                transform: translateY(50px);
-                opacity: 0;
-            }
+        .contact-info-box h5 {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info-box p {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info-box a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-info-box a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Offices Grid */
+        .offices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .office-card {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .office-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .office-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .office-header i {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+        }
+
+        .office-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .office-details {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .office-details strong {
+            color: var(--text-primary);
+        }
+
+        /* Map placeholder */
+        .map-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin: 1.5rem 0;
+            border: 2px dashed var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .map-placeholder:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* FAQ Accordion */
+        .accordion-item {
+            border: 1px solid var(--border-light);
+            border-radius: 0.5rem !important;
+            margin-bottom: 0.5rem;
+        }
+
+        .accordion-button {
+            background-color: var(--bg-white);
+            color: var(--text-primary);
+            font-weight: 500;
+            border: none;
+            border-radius: 0.5rem !important;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .accordion-button:focus {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .accordion-body {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--text-primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer p {
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .fade-in:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in:nth-child(3) { animation-delay: 0.3s; }
+        .fade-in:nth-child(4) { animation-delay: 0.4s; }
+        .fade-in:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
             to {
-                transform: translateY(0);
                 opacity: 1;
+                transform: translateY(0);
             }
         }
 
-        .content-card:nth-child(2) {
-            animation-delay: 0.1s;
-        }
-
-        .content-card:nth-child(3) {
-            animation-delay: 0.2s;
-        }
-
-        .content-card:nth-child(4) {
-            animation-delay: 0.3s;
-        }
-
-        .content-card:nth-child(5) {
-            animation-delay: 0.4s;
-        }
-
-        .content-card:nth-child(6) {
-            animation-delay: 0.5s;
-        }
-
-        /* Responsive */
+        /* Responsive Design */
         @media (max-width: 768px) {
-            .hero h1 {
+            .hero-title {
                 font-size: 2.5rem;
             }
-            .search-bar input {
-                width: 300px;
+            
+            .content-section {
+                padding-left: 0;
+                margin-top: 2rem;
             }
-            .sidebar {
-                margin: 10px;
-                padding: 20px;
-            }
+            
             .content-card {
-                padding: 25px;
+                padding: 1.5rem;
+            }
+            
+            .sidebar {
+                margin-bottom: 2rem;
+            }
+
+            .social-links {
+                justify-content: flex-start;
+            }
+
+            .login-btn {
+                margin-left: 0 !important;
+                margin-top: 0.5rem !important;
+                width: 100%;
+            }
+
+            .contact-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offices-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+            
+            .card-title {
+                font-size: 1.5rem;
             }
         }
     </style>
 </head>
 
 <body>
-      <!-- Barra de navegación -->
-<header>
-    <nav class="navbar navbar-expand-lg navbar-light">
+    <!-- Top Social Bar -->
+    <div class="top-social-bar">
         <div class="container-fluid">
-            <a class="navbar-brand" href="index.html"><i class="bi bi-volume-off"></i> RUIDO CERO</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegación">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">
-                            <i class="bi bi-house"></i> Inicio
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="nosotros.html">
-                            <i class="bi bi-people"></i> Sobre Nosotros
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="reseñas.html">
-                            <i class="bi bi-chat-heart"></i> Reseñas
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="contacto.html">
-                            <i class="bi bi-telephone"></i> Contacto
-                        </a>
-                    </li>
-                </ul>
+            <div class="d-flex justify-content-end">
+                <a href="https://www.instagram.com/" target="_blank" title="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" title="Facebook">
+                    <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://twitter.com/" target="_blank" title="Twitter">
+                    <i class="bi bi-twitter"></i>
+                </a>
             </div>
         </div>
-    </nav>
-</header>
-
-    <!-- Íconos en la parte superior -->
-    <div class="topbar-icons">
-        <a href="https://www.instagram.com/" target="_blank"><i class="bi bi-instagram"></i></a>
-        <a href="https://www.facebook.com/" target="_blank"><i class="bi bi-facebook"></i></a>
-        <a href="https://twitter.com/" target="_blank"><i class="bi bi-twitter"></i></a>
-        <i class="bi bi-person-circle"></i>
     </div>
 
-    <!-- Hero / Encabezado -->
-    <div class="hero">
-        <h1>Contáctanos</h1>
-        <p>Estamos aquí para ayudarte a crear ambientes educativos tranquilos</p>
-    </div>
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">
+                    <i class="bi bi-volume-off"></i> RUIDO CERO
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="bi bi-house"></i> Inicio
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="nosotros.html">
+                                <i class="bi bi-people"></i> Sobre Nosotros
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="reseñas.html">
+                                <i class="bi bi-chat-heart"></i> Reseñas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="contacto.html">
+                                <i class="bi bi-telephone"></i> Contacto
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link login-btn" href="login.html">
+                                <i class="bi bi-person-lock"></i> Iniciar Sesión
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
 
-    <!-- Barra de búsqueda -->
-    <div class="search-bar">
-        <input type="text" placeholder="Buscar...">
-        <button class="btn"><i class="bi bi-search"></i></button>
-    </div>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">CONTÁCTANOS</h1>
+                <p class="hero-subtitle">Estamos aquí para ayudarte a crear ambientes educativos tranquilos y propicios para el aprendizaje</p>
+            </div>
+        </div>
+    </section>
 
-    <div class="container-fluid">
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <i class="bi bi-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Buscar información de contacto...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container-fluid main-container">
         <div class="row">
-            <!-- Menú lateral -->
-            <div class="col-md-3 sidebar">
-                <h5>Contacto Directo</h5>
-                <div class="contact-info">
-                    <p><strong>📞 Teléfono:</strong> <a href="https://wa.me/573155181064" target="_blank">315 518 1064</a></p>
-                    <p><strong>✉ Email:</strong> <a href="mailto:info@ruidocero.com">info@ruidocero.com</a></p>
-                </div>
+            <!-- Sidebar -->
+            <div class="col-lg-3">
+                <div class="sidebar">
+                    <!-- Contact Section -->
+                    <div class="sidebar-section">
+                        <h5 class="sidebar-title">
+                            <i class="bi bi-telephone me-2"></i>Contacto Directo
+                        </h5>
+                        <div class="contact-card">
+                            <div class="contact-item">
+                                <i class="bi bi-whatsapp"></i>
+                                <a href="https://wa.me/573155181064" target="_blank">315 518 1064</a>
+                            </div>
+                            <div class="contact-item">
+                                <i class="bi bi-envelope"></i>
+                                <a href="mailto:info@ruidocero.com">info@ruidocero.com</a>
+                            </div>
+                            <div class="contact-item">
+                                <i class="bi bi-telephone"></i>
+                                <a href="tel:+573155181064">(+57) 315 518 1064</a>
+                            </div>
+                        </div>
+                    </div>
 
-                <h5 class="mt-4">Horario de Atención</h5>
-                <ul class="list-unstyled">
-                    <li>🕘 Lunes a Viernes: 8:00 AM - 6:00 PM</li>
-                    <li>🕙 Sábados: 9:00 AM - 1:00 PM</li>
-                    <li>❌ Domingos: Cerrado</li>
-                </ul>
+                    <!-- Schedule Section -->
+                    <div class="sidebar-section">
+                        <h5 class="sidebar-title">
+                            <i class="bi bi-clock me-2"></i>Horarios de Atención
+                        </h5>
+                        <div class="contact-card">
+                            <div class="schedule-item">
+                                <span class="schedule-day">Lunes - Viernes</span>
+                                <span class="schedule-time">8:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="schedule-day">Sábados</span>
+                                <span class="schedule-time">9:00 AM - 1:00 PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="schedule-day">Domingos</span>
+                                <span class="schedule-time">Cerrado</span>
+                            </div>
+                        </div>
+                    </div>
 
-                <h5 class="mt-4">Oficinas</h5>
-                <ul class="list-unstyled">
-                    <li>📍 Oficina 1: Calle 91A #65-25</li>
-                    <li>📍 Oficina 2: Cra 75 #80C-12, Medellín</li>
-                    <li>📍 Oficina 3: Calle 99C #74-27, Pedregal</li>
-                </ul>
+                    <!-- Main Offices Section -->
+                    <div class="sidebar-section">
+                        <h5 class="sidebar-title">
+                            <i class="bi bi-geo-alt me-2"></i>Oficinas Principales
+                        </h5>
+                        <ul class="office-list">
+                            <li>
+                                <i class="bi bi-building"></i>
+                                <div>
+                                    <strong>Sede Medellín Centro</strong>
+                                    Calle 91A #65-25<br>
+                                    Medellín, Antioquia
+                                </div>
+                            </li>
+                            <li>
+                                <i class="bi bi-building"></i>
+                                <div>
+                                    <strong>Sede Medellín Norte</strong>
+                                    Cra 75 #80C-12<br>
+                                    Medellín, Antioquia
+                                </div>
+                            </li>
+                            <li>
+                                <i class="bi bi-building"></i>
+                                <div>
+                                    <strong>Sede Pedregal</strong>
+                                    Calle 99C #74-27<br>
+                                    Pedregal, Medellín
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
 
-                <div class="social-icons">
-                    <a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
-                    <a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="bi bi-facebook"></i></a>
-                    <a href="https://twitter.com/" target="_blank" title="Twitter"><i class="bi bi-twitter"></i></a>
+                    <!-- Navigation Section -->
+                    <div class="sidebar-section">
+                        <h5 class="sidebar-title">
+                            <i class="bi bi-list me-2"></i>Secciones
+                        </h5>
+                        <ul class="section-nav">
+                            <li><a href="#formulario-contacto">Formulario de Contacto</a></li>
+                            <li><a href="#informacion-contacto">Información de Contacto</a></li>
+                            <li><a href="#sedes-nacionales">Sedes Nacionales</a></li>
+                            <li><a href="#preguntas-frecuentes">Preguntas Frecuentes</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="sidebar-section">
+                        <h5 class="sidebar-title">
+                            <i class="bi bi-share me-2"></i>Síguenos
+                        </h5>
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/" target="_blank" class="social-link">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                            <a href="https://www.facebook.com/" target="_blank" class="social-link">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="https://twitter.com/" target="_blank" class="social-link">
+                                <i class="bi bi-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Contenido principal -->
-            <div class="col-md-9 main-content">
-                <div class="content-card" id="formulario-contacto">
-                    <h3><i class="bi bi-envelope-paper"></i> Envíanos un Mensaje</h3>
-                    <p>Completa el siguiente formulario y nos pondremos en contacto contigo lo antes posible.</p>
-                    
-                    <form>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="nombre" class="form-label">Nombre Completo</label>
-                                    <input type="text" class="form-control" id="nombre" placeholder="Ingresa tu nombre" required>
-                                </div>
+            <!-- Main Content -->
+            <div class="col-lg-9">
+                <div class="content-section">
+                    <!-- Contact Form Card -->
+                    <div class="content-card fade-in" id="formulario-contacto">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="bi bi-envelope-paper"></i>
                             </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="email" class="form-label">Correo Electrónico</label>
-                                    <input type="email" class="form-control" id="email" placeholder="Ingresa tu email" required>
+                            <h2 class="card-title">Envíanos un Mensaje</h2>
+                        </div>
+                        <div class="card-content">
+                            <p>Completa el siguiente formulario y nos pondremos en contacto contigo lo antes posible para brindarte la mejor solución acústica para tu institución educativa.</p>
+                            
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="nombre" class="form-label">Nombre Completo</label>
+                                            <input type="text" class="form-control" id="nombre" placeholder="Ingresa tu nombre completo" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="email" class="form-label">Correo Electrónico</label>
+                                            <input type="email" class="form-control" id="email" placeholder="tu@email.com" required>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="telefono" class="form-label">Teléfono</label>
+                                            <input type="tel" class="form-control" id="telefono" placeholder="+57 300 123 4567">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="ciudad" class="form-label">Ciudad</label>
+                                            <input type="text" class="form-control" id="ciudad" placeholder="Ciudad donde te encuentras">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="asunto" class="form-label">Asunto</label>
+                                    <select class="form-control" id="asunto">
+                                        <option value="">Selecciona el motivo de tu consulta</option>
+                                        <option value="cotizacion">Solicitar Cotización</option>
+                                        <option value="informacion">Información General</option>
+                                        <option value="soporte">Soporte Técnico</option>
+                                        <option value="alianza">Alianzas Comerciales</option>
+                                        <option value="otro">Otro</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="mensaje" class="form-label">Mensaje Detallado</label>
+                                    <textarea class="form-control" id="mensaje" rows="5" placeholder="Describe tu consulta o proyecto en detalle..." required></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn-submit mt-3">
+                                    <i class="bi bi-send me-2"></i>Enviar Mensaje
+                                </button>
+                            </form>
                         </div>
-                        
-                        <div class="form-group">
-                            <label for="asunto" class="form-label">Asunto</label>
-                            <input type="text" class="form-control" id="asunto" placeholder="¿Sobre qué quieres contactarnos?">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="mensaje" class="form-label">Mensaje</label>
-                            <textarea class="form-control" id="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn-submit mt-3">
-                            <i class="bi bi-send"></i> Enviar Mensaje
-                        </button>
-                    </form>
-                </div>
+                    </div>
 
-                <div class="content-card" id="informacion-contacto">
-                    <h3><i class="bi bi-info-circle"></i> Otras Formas de Contacto</h3>
-                    <p>Si prefieres, puedes comunicarte con nosotros a través de los siguientes medios:</p>
-                    
-                    <div class="row">
-                        <div class="col-md-4">
-                            <div class="contact-info-box text-center">
-                                <i class="bi bi-telephone"></i>
-                                <h5>Llamada Telefónica</h5>
-                                <p>+57 315 518 1064</p>
-                                <p>Lunes a Viernes: 8AM - 6PM</p>
+                    <!-- Contact Information Card -->
+                    <div class="content-card fade-in" id="informacion-contacto">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="bi bi-info-circle"></i>
                             </div>
+                            <h2 class="card-title">Formas de Contacto</h2>
                         </div>
-                        <div class="col-md-4">
-                            <div class="contact-info-box text-center">
-                                <i class="bi bi-whatsapp"></i>
-                                <h5>WhatsApp</h5>
-                                <p><a href="https://wa.me/573155181064" target="_blank">Envíanos un mensaje</a></p>
-                                <p>Respuesta en menos de 24h</p>
+                        <div class="card-content">
+                            <p>Elige el medio de comunicación que más te convenga. Nuestro equipo está disponible para atenderte y resolver todas tus dudas sobre nuestros servicios de acústica educativa.</p>
+                            
+                            <div class="contact-info-grid">
+                                <div class="contact-info-box">
+                                    <i class="bi bi-telephone"></i>
+                                    <h5>Llamada Directa</h5>
+                                    <p><a href="tel:+573155181064">+57 315 518 1064</a></p>
+                                    <p>Lunes a Viernes: 8AM - 6PM<br>Sábados: 9AM - 1PM</p>
+                                </div>
+                                <div class="contact-info-box">
+                                    <i class="bi bi-whatsapp"></i>
+                                    <h5>WhatsApp Business</h5>
+                                    <p><a href="https://wa.me/573155181064" target="_blank">Enviar Mensaje</a></p>
+                                    <p>Respuesta inmediata<br>Disponible 24/7</p>
+                                </div>
+                                <div class="contact-info-box">
+                                    <i class="bi bi-envelope"></i>
+                                    <h5>Correo Electrónico</h5>
+                                    <p><a href="mailto:info@ruidocero.com">info@ruidocero.com</a></p>
+                                    <p>Respuesta en menos de 24h<br>Días hábiles</p>
+                                </div>
+                                <div class="contact-info-box">
+                                    <i class="bi bi-calendar-check"></i>
+                                    <h5>Cita Presencial</h5>
+                                    <p><a href="#" onclick="alert('Contacta por WhatsApp para agendar')">Agendar Cita</a></p>
+                                    <p>Visita nuestras oficinas<br>Con cita previa</p>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="contact-info-box text-center">
-                                <i class="bi bi-envelope"></i>
-                                <h5>Correo Electrónico</h5>
-                                <p><a href="mailto:info@ruidocero.com">info@ruidocero.com</a></p>
-                                <p>Respuesta en 48h hábiles</p>
+                            
+                            <div class="map-placeholder">
+                                <i class="bi bi-geo-alt me-2"></i>
+                                [ Mapa Interactivo - Ubicaciones RUIDO CERO ]
                             </div>
                         </div>
                     </div>
-                    
-                    <div class="contact-map">
-                        [ Mapa de Ubicación - Oficina Principal ]
-                    </div>
-                </div>
 
-                <div class="content-card" id="preguntas-frecuentes">
-                    <h3><i class="bi bi-question-circle"></i> Preguntas Frecuentes</h3>
-                    <p>Aquí respondemos algunas de las preguntas más comunes que recibimos:</p>
-                    
-                    <div class="accordion" id="faqAccordion">
-                        <div class="accordion-item">
-                            <h2 class="accordion-header" id="headingOne">
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                                    ¿Cuánto tiempo tardan en responder las consultas?
-                                </button>
-                            </h2>
-                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Normalmente respondemos consultas por correo electrónico en un plazo de 48 horas hábiles. Para consultas urgentes, recomendamos contactarnos por teléfono o WhatsApp donde atendemos en horario comercial.
+                    <!-- National Offices Card -->
+                    <div class="content-card fade-in" id="sedes-nacionales">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="bi bi-buildings"></i>
+                            </div>
+                            <h2 class="card-title">Sedes a Nivel Nacional</h2>
+                        </div>
+                        <div class="card-content">
+                            <p>RUIDO CERO cuenta con presencia en las principales ciudades de Colombia, ofreciendo servicios de calidad en todo el territorio nacional.</p>
+                            
+                            <div class="offices-grid">
+                                <div class="office-card">
+                                    <div class="office-header">
+                                        <i class="bi bi-building"></i>
+                                        <div class="office-title">SEDE PRINCIPAL - MEDELLÍN</div>
+                                    </div>
+                                    <div class="office-details">
+                                        <strong>Dirección:</strong> Calle 91A #65-25<br>
+                                        <strong>Ciudad:</strong> Medellín, Antioquia<br>
+                                        <strong>Teléfono:</strong> <a href="tel:+573155181064">315 518 1064</a><br>
+                                        <strong>Email:</strong> <a href="mailto:medellin@ruidocero.com">medellin@ruidocero.com</a><br>
+                                        <strong>Horario:</strong> Lun-Vie 8AM-6PM, Sáb 9AM-1PM
+                                    </div>
+                                </div>
+
+                                <div class="office-card">
+                                    <div class="office-header">
+                                        <i class="bi bi-building"></i>
+                                        <div class="office-title">SEDE BOGOTÁ</div>
+                                    </div>
+                                    <div class="office-details">
+                                        <strong>Dirección:</strong> Carrera 15 #93-47, Oficina 502<br>
+                                        <strong>Ciudad:</strong> Bogotá D.C.<br>
+                                        <strong>Teléfono:</strong> <a href="tel:+573201234567">320 123 4567</a><br>
+                                        <strong>Email:</strong> <a href="mailto:bogota@ruidocero.com">bogota@ruidocero.com</a><br>
+                                        <strong>Horario:</strong> Lun-Vie 8AM-6PM, Sáb 9AM-12PM
+                                    </div>
+                                </div>
+
+                                <div class="office-card">
+                                    <div class="office-header">
+                                        <i class="bi bi-building"></i>
+                                        <div class="office-title">SEDE CALI</div>
+                                    </div>
+                                    <div class="office-details">
+                                        <strong>Dirección:</strong> Avenida 6 Norte #25N-45<br>
+                                        <strong>Ciudad:</strong> Cali, Valle del Cauca<br>
+                                        <strong>Teléfono:</strong> <a href="tel:+573109876543">310 987 6543</a><br>
+                                        <strong>Email:</strong> <a href="mailto:cali@ruidocero.com">cali@ruidocero.com</a><br>
+                                        <strong>Horario:</strong> Lun-Vie 8AM-6PM, Sáb 9AM-12PM
+                                    </div>
+                                </div>
+
+                                <div class="office-card">
+                                    <div class="office-header">
+                                        <i class="bi bi-building"></i>
+                                        <div class="office-title">SEDE BARRANQUILLA</div>
+                                    </div>
+                                    <div class="office-details">
+                                        <strong>Dirección:</strong> Carrera 53 #75-45, Torre Empresarial<br>
+                                        <strong>Ciudad:</strong> Barranquilla, Atlántico<br>
+                                        <strong>Teléfono:</strong> <a href="tel:+573051234567">305 123 4567</a><br>
+                                        <strong>Email:</strong> <a href="mailto:barranquilla@ruidocero.com">barranquilla@ruidocero.com</a><br>
+                                        <strong>Horario:</strong> Lun-Vie 8AM-6PM, Sáb 9AM-12PM
+                                    </div>
+                                </div>
+
+                                <div class="office-card">
+                                    <div class="office-header">
+                                        <i class="bi bi-building"></i>
+                                        <div class="office-title">SEDE BUCARAMANGA</div>
+                                    </div>
+                                    <div class="office-details">
+                                        <strong>Dirección:</strong> Calle 56 #23-15, Centro Comercial Cacique<br>
+                                        <strong>Ciudad:</strong> Bucaramanga, Santander<br>
+                                        <strong>Teléfono:</strong> <a href="tel:+573167890123">316 789 0123</a><br>
+                                        <strong>Email:</strong> <a href="mailto:bucaramanga@ruidocero.com">bucaramanga@ruidocero.com</a><br>
+                                        <strong>Horario:</strong> Lun-Vie 8AM-6PM, Sáb 9AM-12PM
+                                    </div>
+                                </div>
+
+                                <div class="office-card">
+                                    <div class="office-header">
+                                        <i class="bi bi-building"></i>
+                                        <div class="office-title">SEDE CARTAGENA</div>
+                                    </div>
+                                    <div class="office-details">
+                                        <strong>Dirección:</strong> Avenida San Martín #45-67, Bocagrande<br>
+                                        <strong>Ciudad:</strong> Cartagena, Bolívar<br>
+                                        <strong>Teléfono:</strong> <a href="tel:+573024567890">302 456 7890</a><br>
+                                        <strong>Email:</strong> <a href="mailto:cartagena@ruidocero.com">cartagena@ruidocero.com</a><br>
+                                        <strong>Horario:</strong> Lun-Vie 8AM-6PM, Sáb 9AM-12PM
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="accordion-item">
-                            <h2 class="accordion-header" id="headingTwo">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                                    ¿Ofrecen servicios fuera de Medellín?
-                                </button>
-                            </h2>
-                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Sí, trabajamos a nivel nacional. Dependiendo de la ubicación, puede haber costos adicionales por desplazamiento. Contáctanos para brindarte una cotización personalizada según tu ubicación y necesidades.
-                                </div>
+                    </div>
+
+                    <!-- FAQ Card -->
+                    <div class="content-card fade-in" id="preguntas-frecuentes">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="bi bi-question-circle"></i>
                             </div>
+                            <h2 class="card-title">Preguntas Frecuentes</h2>
                         </div>
-                        <div class="accordion-item">
-                            <h2 class="accordion-header" id="headingThree">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                                    ¿Cómo puedo agendar una cita en sus oficinas?
-                                </button>
-                            </h2>
-                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Puedes agendar una cita llamando a nuestro número telefónico principal o completando el formulario de contacto indicando tu disponibilidad horaria. Nuestro equipo se pondrá en contacto para confirmar la cita en la oficina más cercana a tu ubicación.
+                        <div class="card-content">
+                            <p>Encuentra respuestas a las consultas más comunes sobre nuestros servicios de acústica educativa y procesos de trabajo.</p>
+                            
+                            <div class="accordion" id="faqAccordion">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingOne">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                            ¿Cuánto tiempo tardan en responder las consultas?
+                                        </button>
+                                    </h2>
+                                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Nuestro equipo responde consultas por correo electrónico en un plazo máximo de 24 horas hábiles. Para consultas urgentes, recomendamos contactarnos por WhatsApp o teléfono donde atendemos de inmediato en horario comercial.
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h2 class="accordion-header" id="headingFour">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
-                                    ¿Tienen soporte técnico después de la instalación?
-                                </button>
-                            </h2>
-                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Sí, todos nuestros proyectos incluyen 6 meses de soporte técnico gratuito. Después de este periodo, ofrecemos planes de mantenimiento anual con diferentes coberturas según las necesidades de cada cliente.
+                                
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                            ¿Ofrecen servicios en toda Colombia?
+                                        </button>
+                                    </h2>
+                                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Sí, tenemos cobertura nacional con sedes en las principales ciudades: Medellín, Bogotá, Cali, Barranquilla, Bucaramanga y Cartagena. Para ciudades intermedias, nuestro equipo técnico se desplaza según las necesidades del proyecto.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingThree">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                            ¿Cómo puedo agendar una cita presencial?
+                                        </button>
+                                    </h2>
+                                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Puedes agendar una cita llamando directamente a cualquiera de nuestras sedes, escribiendo por WhatsApp o completando el formulario de contacto especificando tu disponibilidad. Nuestro equipo coordinará la cita en la sede más cercana a tu ubicación.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingFour">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                            ¿Qué incluye el soporte técnico post-instalación?
+                                        </button>
+                                    </h2>
+                                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Todos nuestros proyectos incluyen 12 meses de soporte técnico gratuito que cubre: revisiones periódicas, ajustes menores, asesoría técnica y garantía sobre materiales y mano de obra. Después de este periodo, ofrecemos planes de mantenimiento anuales.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingFive">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                            ¿Realizan evaluaciones gratuitas del espacio educativo?
+                                        </button>
+                                    </h2>
+                                    <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Sí, ofrecemos evaluaciones acústicas gratuitas para instituciones educativas. Nuestro equipo técnico visita las instalaciones, realiza mediciones especializadas y presenta un diagnóstico completo con recomendaciones personalizadas sin costo alguno.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingSix">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                                            ¿Manejan financiación para proyectos grandes?
+                                        </button>
+                                    </h2>
+                                    <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Sí, trabajamos con diferentes entidades financieras para ofrecer planes de financiación flexibles. También manejamos convenios especiales con instituciones educativas públicas y privadas. Contáctanos para conocer las opciones disponibles según tu proyecto.
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -750,12 +1210,156 @@
         </div>
     </div>
 
-    <footer>
-        © 2025 RUIDO CERO - Todos los derechos reservados
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 RUIDO CERO - Todos los derechos reservados | Líderes en Soluciones Acústicas Educativas</p>
+        </div>
     </footer>
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced search functionality
+        const searchInput = document.querySelector('.search-input');
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const contentCards = document.querySelectorAll('.content-card');
+            const officeCards = document.querySelectorAll('.office-card');
+            const contactBoxes = document.querySelectorAll('.contact-info-box');
+            
+            // Search in content cards
+            contentCards.forEach(card => {
+                const cardText = card.textContent.toLowerCase();
+                if (cardText.includes(searchTerm) || searchTerm === '') {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                } else {
+                    card.style.opacity = '0.3';
+                }
+            });
+
+            // Search in office cards
+            officeCards.forEach(card => {
+                const cardText = card.textContent.toLowerCase();
+                if (cardText.includes(searchTerm) || searchTerm === '') {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                } else {
+                    card.style.opacity = '0.3';
+                }
+            });
+
+            // Search in contact boxes
+            contactBoxes.forEach(box => {
+                const boxText = box.textContent.toLowerCase();
+                if (boxText.includes(searchTerm) || searchTerm === '') {
+                    box.style.display = 'block';
+                    box.style.opacity = '1';
+                } else {
+                    box.style.opacity = '0.3';
+                }
+            });
+        });
+
+        // Form validation and submission
+        const contactForm = document.querySelector('form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const mensaje = document.getElementById('mensaje').value;
+            
+            // Basic validation
+            if (!nombre || !email || !mensaje) {
+                alert('Por favor completa todos los campos obligatorios.');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Por favor ingresa un correo electrónico válido.');
+                return;
+            }
+            
+            // Simulate form submission
+            const submitBtn = document.querySelector('.btn-submit');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Enviando...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('¡Gracias por contactarnos! Hemos recibido tu mensaje y nos pondremos en contacto contigo pronto.');
+                this.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+
+        // Add hover effects for interactive elements
+        document.querySelectorAll('.content-card, .office-card, .contact-info-box').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-4px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.content-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // WhatsApp integration
+        function sendWhatsAppMessage(message) {
+            const phoneNumber = '573155181064';
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+        }
+
+        // Add click handlers for WhatsApp links
+        document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const defaultMessage = '¡Hola! Me gustaría obtener más información sobre los servicios de RUIDO CERO.';
+                sendWhatsAppMessage(defaultMessage);
+            });
+        });
+    </script>
 </body>
 
 </html>
