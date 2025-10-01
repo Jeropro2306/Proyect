@@ -481,7 +481,7 @@
                 <i class="bi bi-activity"></i> Monitoreo en Tiempo Real
             </a>
             <a href="#" class="menu-item" onclick="showSection('reports')">
-                <i class="bi bi-bar-chart"></i> Reportes
+                <i class="bi bi-bar-chart"></i>Reseñas
             </a>
             <a href="#" class="menu-item" onclick="showSection('alerts')">
                 <i class="bi bi-bell"></i> Alertas
@@ -718,13 +718,114 @@
             <div id="reports" class="content-section" style="display: none;">
                 <div class="dashboard-section">
                     <div class="section-header">
-                        <h2 class="section-title">Reportes</h2>
-                        <button class="btn-custom btn-primary-custom">
-                            <i class="bi bi-download"></i>
-                            Generar Reporte
-                        </button>
+                        <h2>Panel de Administración de Reseñas</h2>
+                        <table id="reviewsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Contenido</th>
+                                    <th>Visible</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Se cargan dinámicamente -->
+                            </tbody>
+                        </table>
+
+                        <script>
+                            const API_BASE =
+                                'http://localhost/Proyect/backend/'; // Cambia esto si tus scripts están en otra ruta
+
+                            async function fetchReviews() {
+                                const response = await fetch(`${API_BASE}admin_get_reviews.php`);
+                                const reviews = await response.json();
+                                renderTable(reviews);
+                            }
+
+                            function renderTable(reviews) {
+                                const tbody = document.querySelector("#reviewsTable tbody");
+                                tbody.innerHTML = "";
+
+                                reviews.forEach(review => {
+                                    const tr = document.createElement("tr");
+
+                                    tr.innerHTML = `
+                        <td>${review.id}</td>
+                        <td><input type="text" value="${review.name}" id="name-${review.id}"></td>
+                        <td><input type="text" value="${review.content}" id="content-${review.id}"></td>
+                        <td>
+                        <select id="visible-${review.id}">
+                        <option value="1" ${review.visible == 1 ? "selected" : ""}>Sí</option>
+                        <option value="0" ${review.visible == 0 ? "selected" : ""}>No</option>
+                        </select>
+                        </td>
+                        <td>
+                        <button onclick="updateReview(${review.id})">Guardar</button>
+                        <button onclick="deleteReview(${review.id})" style="color:red;">Borrar</button>
+                        </td>
+                        `;
+
+                                    tbody.appendChild(tr);
+                                });
+                            }
+                            async function updateReview(id) {
+                                const name = document.getElementById(`name-${id}`).value;
+                                const content = document.getElementById(`content-${id}`).value;
+                                const visible = document.getElementById(`visible-${id}`).value;
+
+                                const formData = new FormData();
+                                formData.append("id", id);
+                                formData.append("name", name);
+                                formData.append("content", content);
+                                formData.append("visible", visible);
+
+                                const response = await fetch(`${API_BASE}update_review.php`, {
+                                    method: "POST",
+                                    body: formData
+                                });
+
+                                const result = await response.json();
+                                if (result.status === "success") {
+                                    alert("Reseña actualizada correctamente.");
+                                } else {
+                                    alert("Error al actualizar: " + result.message);
+                                }
+
+                                fetchReviews(); // recargar
+                            }
+
+
+
+
+
+
+                            async function deleteReview(id) {
+                                if (!confirm("¿Estás seguro de que deseas borrar esta reseña?")) return;
+
+                                const formData = new FormData();
+                                formData.append("id", id);
+
+                                const response = await fetch(`${API_BASE}eliminar.php`, {
+                                    method: "POST",
+                                    body: formData
+                                });
+
+                                const result = await response.json();
+                                if (result.status === "success") {
+                                    alert("Reseña eliminada.");
+                                    fetchReviews();
+                                } else {
+                                    alert("Error al eliminar: " + result.message);
+                                }
+                            }
+
+                            // Cargar al iniciar
+                            fetchReviews();
+                        </script>
+
                     </div>
-                    <p>Aquí podrás generar y descargar reportes detallados sobre los niveles de ruido.</p>
                 </div>
             </div>
 
@@ -783,163 +884,198 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    // 1. Verificación de autenticación (DEBE IR PRIMERO)
-    if (sessionStorage.getItem('adminAuthenticated') !== 'true') {
-        window.location.href = 'login.html';
-    }
-
-    // 2. Configuración del sidebar y otras funciones
-    document.addEventListener('DOMContentLoaded', function() {
-        const sidebar = document.getElementById('sidebar');
-        const toggle = document.querySelector('.mobile-toggle');
-
-        // Función para mostrar secciones
-        function showSection(sectionId, event) {
-            // Hide all sections
-            const sections = document.querySelectorAll('.content-section');
-            sections.forEach(section => section.style.display = 'none');
-
-            // Show selected section
-            document.getElementById(sectionId).style.display = 'block';
-
-            // Update active menu item
-            const menuItems = document.querySelectorAll('.menu-item');
-            menuItems.forEach(item => item.classList.remove('active'));
-            
-            // Find the clicked menu item (handle event delegation)
-            let target = event.target;
-            while (target && !target.classList.contains('menu-item')) {
-                target = target.parentElement;
-            }
-            if (target) {
-                target.classList.add('active');
-            }
-
-            // Update page title
-            const titles = {
-                'dashboard': 'Dashboard Principal',
-                'monitoring': 'Monitoreo en Tiempo Real',
-                'reports': 'Reportes',
-                'alerts': 'Gestión de Alertas',
-                'schools': 'Centros Educativos',
-                'users': 'Gestión de Usuarios',
-                'settings': 'Configuración del Sistema'
-            };
-            document.getElementById('pageTitle').textContent = titles[sectionId];
+    <script>
+        // 1. Verificación de autenticación (DEBE IR PRIMERO)
+        if (sessionStorage.getItem('usuario') !== '1') {
+            window.location.href = 'login.html';
         }
 
-        // Mobile sidebar toggle
-        function toggleSidebar() {
-            sidebar.classList.toggle('active');
-        }
+        // 2. Configuración del sidebar y otras funciones
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
 
-        // Monitoring simulation
-        let monitoringActive = false;
-        let monitoringInterval;
+            // Función para mostrar secciones
+            function showSection(sectionId, event) {
+                // Hide all sections
+                const sections = document.querySelectorAll('.content-section');
+                sections.forEach(section => section.style.display = 'none');
 
-        function toggleMonitoring(event) {
-            const button = event.target.closest('button');
-            const statusSpan = document.getElementById('monitoringStatus');
-            const liveLevel = document.getElementById('liveNoiseLevel');
-            const liveStatus = document.getElementById('liveNoiseStatus');
+                // Show selected section
+                document.getElementById(sectionId).style.display = 'block';
 
-            if (!monitoringActive) {
-                monitoringActive = true;
-                button.innerHTML = '<i class="bi bi-stop-fill"></i> <span id="monitoringStatus">Detener Monitoreo</span>';
-                button.classList.remove('btn-success-custom');
-                button.classList.add('btn-danger-custom');
+                // Update active menu item
+                const menuItems = document.querySelectorAll('.menu-item');
+                menuItems.forEach(item => item.classList.remove('active'));
 
-                liveStatus.textContent = 'Monitoreando...';
+                // Find the clicked menu item (handle event delegation)
+                let target = event.target;
+                while (target && !target.classList.contains('menu-item')) {
+                    target = target.parentElement;
+                }
+                if (target) {
+                    target.classList.add('active');
+                }
 
-                // Simulate real-time data
-                monitoringInterval = setInterval(() => {
-                    const level = Math.floor(Math.random() * 40) + 30; // 30-70 dB
-                    liveLevel.textContent = level + 'dB';
+                // Update page title
+                const titles = {
+                    'dashboard': 'Dashboard Principal',
+                    'monitoring': 'Monitoreo en Tiempo Real',
+                    'reports': 'Reportes',
+                    'alerts': 'Gestión de Alertas',
+                    'schools': 'Centros Educativos',
+                    'users': 'Gestión de Usuarios',
+                    'settings': 'Configuración del Sistema'
+                };
+                document.getElementById('pageTitle').textContent = titles[sectionId];
+            }
 
-                    // Update color based on level
+            // Mobile sidebar toggle
+            function toggleSidebar() {
+                sidebar.classList.toggle('active');
+            }
+
+            // Monitoring simulation
+            let monitoringActive = false;
+            let monitoringInterval;
+
+            function toggleMonitoring(event) {
+                const button = event.target.closest('button');
+                const statusSpan = document.getElementById('monitoringStatus');
+                const liveLevel = document.getElementById('liveNoiseLevel');
+                const liveStatus = document.getElementById('liveNoiseStatus');
+
+                if (!monitoringActive) {
+                    monitoringActive = true;
+                    button.innerHTML =
+                        '<i class="bi bi-stop-fill"></i> <span id="monitoringStatus">Detener Monitoreo</span>';
+                    button.classList.remove('btn-success-custom');
+                    button.classList.add('btn-danger-custom');
+
+                    liveStatus.textContent = 'Monitoreando...';
+
+                    // Simulate real-time data
+                    monitoringInterval = setInterval(() => {
+                        const level = Math.floor(Math.random() * 40) + 30; // 30-70 dB
+                        liveLevel.textContent = level + 'dB';
+
+                        // Update color based on level
+                        liveLevel.className = 'noise-level';
+                        if (level > 65) {
+                            liveLevel.classList.add('high');
+                            liveStatus.textContent = 'Nivel Alto';
+                        } else if (level > 50) {
+                            liveLevel.classList.add('medium');
+                            liveStatus.textContent = 'Nivel Moderado';
+                        } else {
+                            liveStatus.textContent = 'Nivel Normal';
+                        }
+                    }, 2000);
+                } else {
+                    monitoringActive = false;
+                    clearInterval(monitoringInterval);
+                    button.innerHTML =
+                        '<i class="bi bi-play-fill"></i> <span id="monitoringStatus">Iniciar Monitoreo</span>';
+                    button.classList.remove('btn-danger-custom');
+                    button.classList.add('btn-success-custom');
+
+                    liveLevel.textContent = '--dB';
+                    liveStatus.textContent = 'Desconectado';
                     liveLevel.className = 'noise-level';
-                    if (level > 65) {
-                        liveLevel.classList.add('high');
-                        liveStatus.textContent = 'Nivel Alto';
+                }
+            }
+
+            // Simulate dashboard data updates
+            setInterval(() => {
+                const currentLevel = document.getElementById('currentNoiseLevel');
+                if (currentLevel) {
+                    const level = Math.floor(Math.random() * 30) + 35; // 35-65 dB
+                    currentLevel.textContent = level + 'dB';
+
+                    currentLevel.className = 'noise-level';
+                    if (level > 60) {
+                        currentLevel.classList.add('high');
                     } else if (level > 50) {
-                        liveLevel.classList.add('medium');
-                        liveStatus.textContent = 'Nivel Moderado';
-                    } else {
-                        liveStatus.textContent = 'Nivel Normal';
+                        currentLevel.classList.add('medium');
                     }
-                }, 2000);
-            } else {
-                monitoringActive = false;
-                clearInterval(monitoringInterval);
-                button.innerHTML = '<i class="bi bi-play-fill"></i> <span id="monitoringStatus">Iniciar Monitoreo</span>';
-                button.classList.remove('btn-danger-custom');
-                button.classList.add('btn-success-custom');
-
-                liveLevel.textContent = '--dB';
-                liveStatus.textContent = 'Desconectado';
-                liveLevel.className = 'noise-level';
-            }
-        }
-
-        // Simulate dashboard data updates
-        setInterval(() => {
-            const currentLevel = document.getElementById('currentNoiseLevel');
-            if (currentLevel) {
-                const level = Math.floor(Math.random() * 30) + 35; // 35-65 dB
-                currentLevel.textContent = level + 'dB';
-
-                currentLevel.className = 'noise-level';
-                if (level > 60) {
-                    currentLevel.classList.add('high');
-                } else if (level > 50) {
-                    currentLevel.classList.add('medium');
                 }
+            }, 5000);
+
+            // Event listeners
+            if (toggle) {
+                toggle.addEventListener('click', toggleSidebar);
             }
-        }, 5000);
 
-        // Event listeners
-        if (toggle) {
-            toggle.addEventListener('click', toggleSidebar);
-        }
+            // Add click handlers for menu items
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.addEventListener('click', function(event) {
+                    const sectionId = this.getAttribute('onclick').match(
+                        /showSection\('([^']+)'/)[1];
+                    showSection(sectionId, event);
+                });
+            });
 
-        // Add click handlers for menu items
-        document.querySelectorAll('.menu-item').forEach(item => {
-            item.addEventListener('click', function(event) {
-                const sectionId = this.getAttribute('onclick').match(/showSection\('([^']+)'/)[1];
-                showSection(sectionId, event);
+            // Add click handler for monitoring button
+            const monitoringBtn = document.querySelector('[onclick="toggleMonitoring()"]');
+            if (monitoringBtn) {
+                monitoringBtn.addEventListener('click', toggleMonitoring);
+            }
+
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(event) {
+                if (window.innerWidth <= 768) {
+                    if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                        sidebar.classList.remove('active');
+                    }
+                }
+            });
+
+            // Configurar el botón de logout
+            const logoutBtn = document.querySelector('.logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    sessionStorage.removeItem('adminAuthenticated');
+                    window.location.href = 'login.html';
+                });
+            }
+
+            // Mostrar la sección dashboard por defecto
+            showSection('dashboard', {
+                target: document.querySelector('.menu-item.active')
             });
         });
 
-        // Add click handler for monitoring button
-        const monitoringBtn = document.querySelector('[onclick="toggleMonitoring()"]');
-        if (monitoringBtn) {
-            monitoringBtn.addEventListener('click', toggleMonitoring);
+        function cargarResenas() {
+            fetch("http://localhost/Proyect/backend/admin_get_reviews.php")
+                .then(response => response.json())
+                .then(data => {
+                    const container = document.getElementById("resenas");
+                    container.innerHTML = "";
+
+                    if (!Array.isArray(data) || data.length === 0) {
+                        container.innerHTML = "<p>No hay reseñas disponibles.</p>";
+                        return;
+                    }
+
+                    data.forEach(resena => {
+                        const div = document.createElement("div");
+                        div.className = "review";
+                        div.innerHTML = `
+        <strong>${resena.name}</strong><br>
+        <small>${resena.created_at}</small>
+        <p>${resena.content}</p>
+        `;
+                        container.appendChild(div);
+                    });
+                })
+                .catch(err => {
+                    document.getElementById("resenas").innerHTML = "<p>Error al cargar reseñas.</p>";
+                });
         }
 
-        // Close sidebar when clicking outside on mobile
-        document.addEventListener('click', function(event) {
-            if (window.innerWidth <= 768) {
-                if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
-                    sidebar.classList.remove('active');
-                }
-            }
-        });
-
-        // Configurar el botón de logout
-        const logoutBtn = document.querySelector('.logout-btn');
-        if (logoutBtn) {
-            logoutBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                sessionStorage.removeItem('adminAuthenticated');
-                window.location.href = 'login.html';
-            });
-        }
-
-        // Mostrar la sección dashboard por defecto
-        showSection('dashboard', {target: document.querySelector('.menu-item.active')});
-    });
-</script>
+        window.onload = cargarResenas;
+    </script>
 </body>
 
 </html>
